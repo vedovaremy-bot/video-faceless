@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La règle du 4 pour 1</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  :root { --bad: #f08a7a; }
+  .top { position: absolute; left: 40px; right: 40px; top: 150px; text-align: center; }
+  .tiles { position: absolute; left: 74px; right: 74px; top: 470px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .tile { height: 320px; border-radius: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 10px;
+    background: rgba(20,18,14,.9); border: 3px solid rgba(233,204,127,.35); }
+  .tile .e { font-size: 76px; line-height: 1; } .tile .t { font-size: 28px; font-weight: 800; line-height: 1.15; }
+  .tile.bad { border-color: var(--bad); background: rgba(58,23,18,.85); color: #ffd2c4; }
+  .tile.tgold { border-color: #fff1c4; background: linear-gradient(170deg, #3a2e14, #15110a); box-shadow: 0 0 50px rgba(217,180,90,.45); }
+  .num { position: absolute; top: 10px; left: 0; right: 0; font-family: var(--cinzel); font-weight: 900; font-size: 26px; color: #8d877b; }
+  #crowd { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .say { position: absolute; left: 50px; right: 50px; top: 1390px; text-align: center; }
+  svg text { font-family: Inter, sans-serif; }
+  svg [data-cue] { transform-box: fill-box; transform-origin: center; }
+</style>
+<script src="../scripts/v32_regle.js"></script>
+<script src="../shared/engine.js"></script>
+<script>
+const TILES = [['💡', 'conseils', 'p3.6'], ['⚠️', 'erreurs à éviter', 'p3.8'], ['🎓', 'tutos', 'p3.12'], ['🗣️', 'ton expérience', 'p3.14']];
+const XS = [190, 365, 540, 715, 890];
+const fig = x => `<g stroke="#e9e2d2" stroke-width="16" stroke-linecap="round" fill="none"><circle cx="${x}" cy="1080" r="32" fill="#e9e2d2" stroke="none"/>
+  <path d="M${x} 1114 V1200 M${x} 1200 L${x - 26} 1280 M${x} 1200 L${x + 26} 1280 M${x} 1136 L${x - 38} 1174 M${x} 1136 L${x + 38} 1170"/></g>`;
+window.build = () => {
+  const row = document.getElementById('row');
+  row.innerHTML = TILES.map(([e, t, c], i) => `<div class="tile" data-cue="${c}" data-anim="pop"><span class="num">${i + 1}</span><span class="e">${e}</span><span class="t">${t}</span></div>`).join('')
+    + `<div class="tile tgold" data-cue="p4.5" data-anim="slam"><span class="num" style="color:#f3dc9a">5</span><span class="e">🔗</span><span class="t" style="color:#f3dc9a">ta reco + ton lien</span></div>`;
+  const g = document.getElementById('people');
+  XS.forEach((x, i) => {
+    const c = i < 4 ? TILES[i][2] : 'p4.5';
+    g.insertAdjacentHTML('beforeend', `<g class="p" data-i="${i}"><g data-cue="${c}+0.15" data-anim="up" data-sfx="none">${fig(x)}</g>
+      <text x="${x}" y="1020" text-anchor="middle" font-size="44" data-cue="${c}+0.3" data-anim="pop" data-sfx="none">❤️</text>
+      <text x="${x}" y="960" text-anchor="middle" font-size="48" data-cue="p4.10+${(i * 0.12).toFixed(2)}" data-anim="pop" data-sfx="${i ? 'none' : 'ding'}">🔗</text></g>`);
+  });
+};
+window.onFrame = (t, { clamp, cue }) => {
+  // if you only sell, the audience walks away
+  const away = clamp((t - cue('p6.6')) / 1.2);
+  document.querySelectorAll('#people .p').forEach((g, i) => {
+    g.setAttribute('opacity', 1 - away);
+    g.setAttribute('transform', `translate(${(i < 2 ? -1 : 1) * away * 160} 0)`);
+  });
+};
+</script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+
+  <!-- HOOK: every video is a sales pitch -->
+  <section class="scene" data-to="p2">
+    <div class="top"><span class="kin" data-cue="-0.5" data-anim="none" style="font-size:76px">Tu fais ça ? 👇</span></div>
+    <div class="tiles">
+      <div class="tile bad" data-cue="-0.5" data-anim="none"><span class="e">🔗</span><span class="t">achète</span></div>
+      <div class="tile bad" data-cue="-0.5" data-anim="none"><span class="e">🔗</span><span class="t">promo</span></div>
+      <div class="tile bad" data-cue="-0.5" data-anim="none"><span class="e">🔗</span><span class="t">lien en bio</span></div>
+      <div class="tile bad" data-cue="-0.5" data-anim="none"><span class="e">🔗</span><span class="t">achète</span></div>
+      <div class="tile bad" data-cue="-0.5" data-anim="none"><span class="e">🔗</span><span class="t">-50 %</span></div>
+    </div>
+    <div class="say" style="top:1000px"><span class="kin" data-cue="p1.14" data-anim="slam" style="font-size:110px;color:var(--bad)">0 clic.</span></div>
+  </section>
+
+  <!-- THE RULE -->
+  <section class="scene" data-from="p2" data-to="p7">
+    <div class="top"><span class="label" data-cue="p2.0" style="font-size:40px">La règle du</span><br><span class="goldtxt" data-cue="p2.4" data-anim="slam" data-flash style="font-size:150px;line-height:1.05">4 POUR 1</span></div>
+    <div class="tiles" id="row"></div>
+    <svg id="crowd" viewBox="0 0 1080 1920"><path d="M60 1286 H1020" stroke="rgba(233,204,127,.3)" stroke-width="3"/><g id="people"></g></svg>
+    <div class="say" data-cue="p5.0" data-out="p6-0.1"><span class="kin" style="font-size:56px">4 vidéos = la confiance</span><br><span class="gold" data-cue="p5.6" style="font-size:72px">la 5e en profite.</span></div>
+    <div class="say" data-cue="p6.0"><span class="kin" style="font-size:56px">Si tu ne fais que vendre…</span><br><span class="kin" data-cue="p6.6" style="font-size:66px;color:var(--bad)">on ne t'écoute plus.</span></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="scene" data-from="p7" data-glow>
+    <div class="center" style="top:300px"><span class="kin light" data-cue="p7.3" style="font-size:80px">Tu veux te lancer ?</span></div>
+    <div class="center" style="top:520px"><span class="kin" data-cue="p7.9" style="font-size:110px">Écris-moi</span></div>
+    <div class="center" style="top:640px"><span class="goldtxt" style="font-size:300px;line-height:1.05" data-cue="p7.11" data-anim="slam" data-flash>GO</span></div>
+    <div class="center" style="top:980px"><span class="kin light" data-cue="p7.13" style="font-size:90px">en DM 📩</span></div>
+    <div class="center" style="top:1140px"><span class="gold" data-cue="p7.16" style="font-size:96px">je te dis par où commencer.</span></div>
+    <div class="center" style="top:1420px"><span class="tiny" data-cue="p7.0" style="font-size:28px">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
