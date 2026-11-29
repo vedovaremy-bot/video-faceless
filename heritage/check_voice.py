@@ -25,8 +25,7 @@ for p in SCRIPT:
     found = len(hits) >= 2
     print(f"{p['id']}: fin « {' '.join(tail)} » -> {'OK' if found else 'MANQUANT'}")
     ok &= found
-    if found:
-        k = heard.find(tail[hits[-1]], pos); pos = k if k >= 0 else pos
+    # (no cursor jump: a short word like "un" can match much later and hide the next phrases)
 last_end = words[-1][1] if words else 0
 print(f"Dernier mot entendu à {last_end:.1f}s, vidéo de {dur:.1f}s")
 if dur - last_end > 2.0: print("ATTENTION : plus de 2 s sans voix à la fin"); ok = False
