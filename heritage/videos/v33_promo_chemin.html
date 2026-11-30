@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Héritage, un chemin clair</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  svg text { font-family: Inter, sans-serif; font-weight: 800; }
+  svg [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .top { position: absolute; left: 40px; right: 40px; top: 150px; text-align: center; }
+  .brand { position: absolute; left: 0; right: 0; top: 140px; display: flex; align-items: center; justify-content: center; gap: 26px; }
+  .brand svg { width: 120px; height: 132px; filter: drop-shadow(0 0 26px rgba(217,180,90,.6)); }
+  .offer { position: absolute; left: 110px; right: 110px; padding: 44px 50px; border-radius: 44px; display: flex; gap: 34px; align-items: center; }
+  .offer .num { font-family: var(--cinzel); font-weight: 900; font-size: 120px; line-height: 1; }
+  .offer .t { font-size: 54px; font-weight: 800; } .offer .s { font-size: 36px; color: #a29a8a; margin-top: 6px; }
+  .quote { position: absolute; left: 80px; right: 80px; top: 1020px; padding: 50px 46px; border-radius: 44px; text-align: center; }
+  .foot { position: absolute; left: 0; right: 0; top: 1440px; text-align: center; }
+</style>
+<script src="../scripts/v33_promo_chemin.js"></script>
+<script src="../shared/engine.js"></script>
+<script>
+// walker progress along the gold path, keyed to the words naming each step
+const FR = [['p2.3', 0], ['p3.1', 0.22], ['p3.8', 0.45], ['p4.4', 0.68], ['p4.10', 0.92], ['p5-0.2', 1]];
+const STEPS = [[0.22, '🎬 modules vidéo', 'p3.1', 250, 60], [0.45, '🧰 outils', 'p3.8', 200, 10],
+  [0.68, '🎙️ coachings*', 'p4.4', -240, 10], [0.92, '👥 groupe privé*', 'p4.10', 250, 10]];
+const SIGNS = [['TikTok', 250, 820, -8], ['Dropshipping', 820, 780, 7], ['Crypto', 200, 1040, 6], ['YouTube', 860, 1010, -6],
+  ['Pub Facebook', 280, 1300, -5], ['Amazon', 830, 1280, 8], ['Trading', 540, 640, 3]];
+const fig = (col, sw = 10) => `<g stroke="${col}" stroke-width="${sw}" stroke-linecap="round" fill="none" transform="translate(0 -92)">
+  <circle cx="0" cy="0" r="18" fill="${col}" stroke="none"/><path d="M0 18 V60 M0 60 L-14 90 M0 60 L14 90 M0 30 L-18 48 M0 30 L18 46"/></g>`;
+window.build = () => {
+  const sg = document.getElementById('signs');
+  SIGNS.forEach(([txt, x, y, r], i) => {
+    const w = 40 + txt.length * 24;
+    sg.insertAdjacentHTML('beforeend', `<g data-cue="${i < 4 ? -0.5 : 'p1.' + (10 + i - 4)}" data-anim="${i < 4 ? 'none' : 'pop'}" data-sfx="${i < 4 ? 'none' : 'pop'}">
+      <g transform="rotate(${r} ${x} ${y})"><path d="M${x} ${y + 30} V${y + 130}" stroke="#6b5a35" stroke-width="10"/>
+      <path d="M${x - w / 2} ${y - 34} H${x + w / 2 - 10} L${x + w / 2 + 24} ${y} L${x + w / 2 - 10} ${y + 34} H${x - w / 2} Z" fill="#1d1810" stroke="rgba(233,204,127,.6)" stroke-width="4"/>
+      <text x="${x + 6}" y="${y + 14}" text-anchor="middle" font-size="40" fill="#e9e2d2">${txt}</text></g></g>`);
+  });
+  const path = document.getElementById('road'), L = path.getTotalLength(), g = document.getElementById('steps');
+  STEPS.forEach(([f, txt, c, dx, dy]) => {
+    const p = path.getPointAtLength(f * L);
+    g.insertAdjacentHTML('beforeend', `<circle cx="${p.x}" cy="${p.y}" r="16" fill="#f3dc9a" data-cue="${c}" data-anim="pop" data-sfx="check"/>
+      <text x="${p.x + dx}" y="${p.y + dy}" text-anchor="middle" font-size="46" fill="#fff3d6" data-cue="${c}" data-anim="pop" data-sfx="none">${txt}</text>`);
+  });
+  document.getElementById('walker').innerHTML = fig('#f4efe4', 10);
+  document.getElementById('c1').innerHTML = fig('#d9cfbb', 9);
+  document.getElementById('c2').innerHTML = fig('#bdb6a8', 9);
+};
+window.onFrame = (t, { clamp, easeInOut, cue }) => {
+  const road = document.getElementById('road'), RL = road.getTotalLength();
+  let f = 0;
+  for (let i = 1; i < FR.length; i++) { const [c0, f0] = FR[i - 1], [c1, f1] = FR[i], a = cue(c0), b = cue(c1);
+    if (t >= a) f = f0 + (f1 - f0) * easeInOut(clamp((t - a) / Math.max(0.1, b - a))); }
+  document.getElementById('signs').setAttribute('opacity', 1 - clamp((t - cue('p2.0')) / 0.5));
+  const draw = clamp((t - cue('p2.0')) / 1.0);
+  road.style.strokeDasharray = `${RL * Math.max(f, 0.08 * draw)} ${RL}`;
+  document.getElementById('ghost').style.opacity = 0.35 * draw;
+  // hook: big, lost figure turning around; then shrinks onto the start of the path
+  const m = easeInOut(clamp((t - cue('p2.0')) / 0.6));
+  const p = road.getPointAtLength(f * RL), bob = t >= cue('p2.3') ? Math.abs(Math.sin(t * 9)) * 6 : 0;
+  const hx = 540, hy = 1250, flip = t < cue('p2') && Math.sin(t * 4) < 0 ? -1 : 1;
+  const x = hx + (p.x - hx) * m, y = hy + (p.y - 6 - bob - hy) * m, s = 2.8 - 1.5 * m;
+  document.getElementById('walker').setAttribute('transform', `translate(${x} ${y}) scale(${s * flip} ${s})`);
+  document.getElementById('qm').setAttribute('opacity', 1 - m);
+  // companions join at the private group and follow
+  const j = clamp((t - cue('p4.10')) / 0.5);
+  [['c1', 0.06], ['c2', 0.11]].forEach(([id, d]) => {
+    const q = road.getPointAtLength(Math.max(0, f - d) * RL), b2 = Math.abs(Math.sin(t * 9 + d * 30)) * 6;
+    const e = document.getElementById(id); e.setAttribute('opacity', j);
+    e.setAttribute('transform', `translate(${q.x + (id === 'c1' ? 30 : -30)} ${q.y - 6 - b2}) scale(1.15)`);
+  });
+};
+</script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+
+  <!-- HOOK + THE PATH -->
+  <section class="scene" data-to="p5">
+    <svg id="world" viewBox="0 0 1080 1920">
+      <g id="signs"></g>
+      <path id="ghost" d="M540 1500 C 300 1440, 230 1290, 400 1200 S 830 1060, 700 930 S 290 800, 520 640" fill="none" stroke="rgba(233,204,127,.5)" stroke-width="6" stroke-dasharray="10 16" opacity="0"/>
+      <path id="road" d="M540 1500 C 300 1440, 230 1290, 400 1200 S 830 1060, 700 930 S 290 800, 520 640" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round"
+        stroke-dasharray="0 9999" style="filter:drop-shadow(0 0 14px rgba(243,220,154,.75))"/>
+      <g id="steps"></g>
+      <text x="520" y="590" text-anchor="middle" font-size="70" data-cue="p5-0.2" data-anim="pop" data-sfx="ding">🏁</text>
+      <g id="c1" opacity="0"></g><g id="c2" opacity="0"></g>
+      <g id="walker"></g>
+      <text id="qm" x="540" y="880" text-anchor="middle" font-size="120" fill="#f3dc9a">?</text>
+    </svg>
+
+    <div class="top" data-cue="-0.5" data-anim="none" data-out="p2-0.1"><span class="kin" style="font-size:76px;line-height:1.1">Perdu entre<br></span><span class="goldtxt" style="font-size:100px;line-height:1.1">mille conseils ?</span></div>
+    <div class="brand" data-cue="p2.0-0.1" data-anim="slam" data-flash data-d="0.5"><svg viewBox="0 0 100 110"><use href="#logo"/></svg><span class="goldtxt" style="font-size:96px;font-family:var(--cinzel)">HÉRITAGE</span></div>
+    <div class="center" style="top:330px"><span class="label" data-cue="p2.3" data-out="p4-0.1" style="font-size:32px">un chemin clair, étape par étape</span></div>
+    <div class="center" style="top:330px"><span class="label" data-cue="p4.0" style="font-size:36px">* selon l'offre</span></div>
+  </section>
+
+  <!-- TWO OFFERS + HONEST TAKE -->
+  <section class="scene" data-from="p5" data-to="p7" data-glow>
+    <div class="center" style="top:200px"><span class="goldtxt" data-cue="p5.0" data-anim="slam" style="font-size:130px">2 OFFRES</span></div>
+    <div class="center" style="top:380px"><span class="label" data-cue="p5.3" data-out="p6-0.1" style="font-size:30px">selon l'accompagnement que tu veux</span></div>
+    <div class="offer card" style="top:500px" data-cue="p5.1" data-anim="left"><span class="num goldtxt">1</span><div><div class="t">Offre n°1</div><div class="s">le détail en DM</div></div></div>
+    <div class="offer card" style="top:760px" data-cue="p5.1+0.15" data-anim="right"><span class="num goldtxt">2</span><div><div class="t">Offre n°2</div><div class="s">le détail en DM</div></div></div>
+    <div class="quote card" data-cue="p6.0" data-anim="up"><span class="kin" style="font-size:54px;line-height:1.2">Elle ne fera pas le travail à ta place.</span><br><br>
+      <span class="gold" data-cue="p6.9" style="font-size:66px;line-height:1.15">Mais tu sauras quoi faire, et dans quel ordre.</span></div>
+  </section>
+
+  <!-- CTA: GO in comments or DM -->
+  <section class="scene" data-from="p7" data-glow>
+    <div class="center" style="top:250px"><span class="kin light" data-cue="p7.0" style="font-size:76px">Tu veux voir le programme ?</span></div>
+    <div class="center" style="top:420px"><span class="kin" data-cue="p7.6" style="font-size:110px">Écris</span></div>
+    <div class="center" style="top:540px"><span class="goldtxt" style="font-size:320px;line-height:1.05" data-cue="p7.8" data-anim="slam" data-flash>GO</span></div>
+    <div class="center" style="top:900px"><span class="pill" data-cue="p7.11" data-anim="pop" style="font-size:54px">💬 en commentaire</span></div>
+    <div class="center" style="top:1030px"><span class="pill" data-cue="p7.14" data-anim="pop" style="font-size:54px">📩 en DM</span></div>
+    <div class="center" style="top:1190px"><span class="gold" data-cue="p7.17" style="font-size:86px">je t'envoie le lien.</span></div>
+    <div class="center" style="top:1400px"><span class="tiny" data-cue="p7.0" style="font-size:28px">Lien affilié : je peux toucher une commission, sans surcoût pour toi · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
