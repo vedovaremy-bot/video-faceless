@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Essai DA ivoire</title>
+<style>
+  @font-face { font-family: "Cinzel"; font-weight: 400 900; src: url(../fonts/Cinzel.woff2) format("woff2"); }
+  @font-face { font-family: "Instrument Serif"; font-style: italic; src: url(../fonts/InstrumentSerif-Italic.woff2) format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #faf6ee; --ink: #1d1a14; --muted: #6b6457; --gold: #a07a2c; --line: rgba(160,120,45,.35);
+    --gold-grad: linear-gradient(100deg, #b8913f 0%, #e3c27a 40%, #f0d79a 55%, #c99b42 75%, #a07a2c 100%);
+    --gold-text: linear-gradient(100deg, #6e5018 0%, #a07a2c 40%, #c69a42 60%, #7a5a1c 100%); }
+  body { background: var(--bg); }
+  .story { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--ink); font-family: "Inter", system-ui, sans-serif;
+    background: radial-gradient(80% 35% at 100% 0%, rgba(217,180,90,.28), transparent 70%), radial-gradient(70% 30% at 0% 100%, rgba(217,180,90,.2), transparent 70%), var(--bg); }
+  .frame { position: absolute; inset: 40px; border: 2px solid var(--line); border-radius: 46px; }
+  .kicker { position: absolute; top: 170px; left: 0; right: 0; text-align: center; font-family: "Cinzel", serif; color: var(--gold); letter-spacing: .32em; font-size: 30px; font-weight: 700; }
+  h1 { position: absolute; top: 240px; left: 60px; right: 60px; text-align: center; font-family: "Cinzel", serif; font-weight: 900; font-size: 90px; line-height: 1.05;
+    background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { position: absolute; top: 470px; left: 0; right: 0; text-align: center; font-family: "Instrument Serif", serif; font-style: italic; font-size: 58px; color: #8a6a25; }
+  svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  svg text { font-family: Inter, sans-serif; font-weight: 800; }
+  .chip { position: absolute; padding: 18px 30px; border-radius: 99px; background: #fff; border: 2px solid var(--line); box-shadow: 0 10px 30px rgba(120,90,30,.12); font-size: 38px; font-weight: 800; color: #3d382f; }
+  .cta { position: absolute; left: 110px; right: 110px; top: 1420px; padding: 36px 40px; border-radius: 44px; text-align: center;
+    background: linear-gradient(160deg, #fdf3dc, #f6e6c2 80%); border: 2px solid rgba(160,120,45,.6); box-shadow: 0 16px 50px rgba(160,120,45,.2); }
+  .cta .t { font-size: 42px; font-weight: 800; color: #2c271f; }
+  .cta .go { display: inline-block; margin-top: 22px; padding: 18px 56px; border-radius: 99px; background: var(--gold-grad); color: #120f08; font-family: "Cinzel", serif; font-weight: 900; font-size: 54px; letter-spacing: .08em; box-shadow: 0 10px 30px rgba(160,120,45,.35); }
+  .legal { position: absolute; left: 0; right: 0; top: 1790px; text-align: center; font-size: 26px; color: #8d8577; }
+</style>
+</head>
+<body>
+<div class="story">
+  <div class="frame"></div>
+  <div class="kicker">AFFILIATION · BUSINESS EN LIGNE</div>
+  <h1>PERDU ENTRE<br>MILLE CONSEILS ?</h1>
+  <div class="sub">Voici par où commencer.</div>
+
+  <svg viewBox="0 0 1080 1920">
+    <path d="M540 1330 C 300 1290, 250 1170, 400 1100 S 820 980, 700 870 S 420 760, 560 680" fill="none" stroke="rgba(160,120,45,.25)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M540 1330 C 300 1290, 250 1170, 400 1100 S 820 980, 700 870 S 420 760, 560 680" fill="none" stroke="#c69a42" stroke-width="12" stroke-linecap="round"/>
+    <g fill="#fff" stroke="#a07a2c" stroke-width="5"><circle cx="316" cy="1200" r="16"/><circle cx="752" cy="958" r="16"/><circle cx="560" cy="680" r="16" fill="#e3c27a"/></g>
+    <text x="580" y="660" font-size="64">🏁</text>
+    <!-- walker -->
+    <g stroke="#1d1a14" stroke-width="14" stroke-linecap="round" fill="none" transform="translate(520 1090) scale(1.4) translate(0 -92)">
+      <circle cx="0" cy="0" r="18" fill="#1d1a14" stroke="none"/><path d="M0 18 V60 M0 60 L-16 90 M0 60 L18 88 M0 30 L-20 46 M0 30 L22 20"/></g>
+  </svg>
+  <div class="chip" style="left:90px; top:1235px">① choisir une niche</div>
+  <div class="chip" style="left:575px; top:990px">② créer du contenu</div>
+  <div class="chip" style="left:620px; top:730px">③ recommander</div>
+
+  <div class="cta"><div class="t">Tu veux te lancer dans l'affiliation&nbsp;?</div><span class="go">ÉCRIS-MOI GO</span><div class="t" style="font-size:36px;margin-top:18px;color:#6b6457">en DM 📩</div></div>
+  <div class="legal">Contenu éducatif · aucun résultat garanti</div>
+</div>
+</body>
+</html>
