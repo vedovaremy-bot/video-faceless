@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Essai DA carnet</title>
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --paper: #f6f1e6; --ink: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  body { background: var(--paper); }
+  .story { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--ink);
+    background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)),
+      var(--paper); }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .kicker { position: absolute; top: 160px; left: 140px; font-family: "Caveat"; font-weight: 700; font-size: 54px; color: var(--gold-d); transform: rotate(-3deg); }
+  h1 { position: absolute; top: 240px; left: 120px; right: 60px; font-family: "Marker"; font-weight: 400; font-size: 104px; line-height: 1.08; }
+  .hl { position: relative; z-index: 0; white-space: nowrap; }
+  .hl::before { content: ""; position: absolute; z-index: -1; left: -14px; right: -18px; top: 52%; height: 44%; background: var(--gold); opacity: .75;
+    border-radius: 8px 22px 10px 26px; transform: rotate(-1.5deg) skewX(-8deg); }
+  svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  .note { position: absolute; font-family: "Caveat"; font-weight: 700; font-size: 58px; line-height: 1; }
+  .tape { position: absolute; width: 170px; height: 52px; background: rgba(233,204,127,.55); border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .sticky { position: absolute; left: 150px; right: 150px; top: 1390px; padding: 54px 40px 40px; text-align: center; transform: rotate(-2deg);
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .sticky .t { font-family: "Caveat"; font-weight: 700; font-size: 58px; line-height: 1.05; }
+  .sticky .go { font-family: "Marker"; font-size: 84px; white-space: nowrap; line-height: 1.1; margin-top: 10px; }
+  .sticky .go span { color: var(--red); }
+  .legal { position: absolute; left: 0; right: 0; top: 1850px; text-align: center; font-family: Inter, sans-serif; font-size: 24px; color: #8d8577; }
+</style>
+</head>
+<body>
+<div class="story">
+  <div class="margin"></div>
+  <div class="kicker">affiliation · business en ligne ✍️</div>
+  <h1>Perdu entre<br><span class="hl">mille conseils&nbsp;?</span></h1>
+
+  <svg viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- messy scribble = the thousand tips -->
+    <path d="M300 760 c 60 -90, 200 -40, 150 30 s -200 50, -110 -70 s 220 -20, 170 80 s -240 -10, -140 -100 s 180 60, 120 110 s -160 -40, -60 -90 l 40 -20 m -150 140 c 80 -40, 160 -10, 200 30" stroke="#1b1915" stroke-width="6" opacity=".8"/>
+    <text x="250" y="660" font-family="Caveat" font-weight="700" font-size="40" fill="#1b1915" stroke="none" transform="rotate(-6 250 660)">TikTok ? crypto ? dropshipping ?</text>
+    <!-- confused figure -->
+    <g stroke="#1b1915" stroke-width="12" fill="none">
+      <circle cx="210" cy="840" r="30" fill="#1b1915" stroke="none"/><path d="M210 870 V960 M210 960 L188 1030 M210 960 L232 1030 M210 900 L176 870 M176 870 L196 836 M210 900 L250 930"/></g>
+    <text x="250" y="800" font-family="Marker" font-size="64" fill="#d2553f" stroke="none">?</text>
+    <!-- hand-drawn arrow to the clear path -->
+    <path d="M300 1000 C 380 1080, 460 1090, 540 1060" stroke="#1b1915" stroke-width="6"/>
+    <path d="M512 1036 L545 1059 L510 1080" stroke="#1b1915" stroke-width="6"/>
+    <!-- the 3 steps, as a hand-drawn checklist -->
+    <g stroke="#1b1915" stroke-width="6">
+      <rect x="590" y="770" width="60" height="60" rx="6" transform="rotate(-3 620 800)"/>
+      <rect x="590" y="930" width="60" height="60" rx="6" transform="rotate(2 620 960)"/>
+      <rect x="590" y="1090" width="60" height="60" rx="6" transform="rotate(-2 620 1120)"/>
+    </g>
+    <g stroke="#9b7420" stroke-width="10"><path d="M598 800 L618 822 L662 762"/><path d="M598 960 L618 982 L662 922"/></g>
+  </svg>
+  <div class="note" style="left:680px; top:770px">choisir<br>une niche</div>
+  <div class="note" style="left:680px; top:930px">créer du<br>contenu</div>
+  <div class="note" style="left:680px; top:1090px">recommander</div>
+  <div class="note" style="left:400px; top:1220px; font-size:62px; color:#9b7420; transform:rotate(-3deg)">→ une étape à la fois.</div>
+
+  <div class="sticky"><div class="tape" style="left:50%; top:-24px; margin-left:-85px; transform:rotate(3deg)"></div>
+    <div class="t">Tu veux te lancer dans l'affiliation&nbsp;?</div>
+    <div class="go">écris-moi <span>GO</span></div>
+    <div class="t" style="font-size:56px">en DM 📩</div></div>
+  <div class="legal">Contenu éducatif · aucun résultat garanti</div>
+</div>
+</body>
+</html>
