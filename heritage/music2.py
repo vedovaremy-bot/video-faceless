@@ -50,7 +50,7 @@ for e in json.load(open(f"{out_dir}/events.json")):
     elif k == "like": add(at, tone(880, 0.3, 14, 0.12)); add(at + 0.08, tone(1320, 0.4, 10, 0.1))
     elif k == "ding": add(at, tone(1568, 0.6, 6, 0.1)); add(at, tone(2093, 0.6, 7, 0.06))
     elif k == "pen":  # felt pen on paper: soft scratchy noise, in strokes
-        d = max(0.15, e.get("d", 0.5)); x = noise(d, 3, 0.05); tt = np.arange(len(x)) / SR
+        d = max(0.15, e.get("d", 0.5)); x = noise(d, 3, 0.018); tt = np.arange(len(x)) / SR
         add(at, x * (0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 3.2 * tt + rng.uniform(0, 3)))))
     elif k == "type":
         for j in range(int(e.get("d", 0.6) / 0.08)): add(at + j * 0.08, noise(0.03, 2, 0.12))
