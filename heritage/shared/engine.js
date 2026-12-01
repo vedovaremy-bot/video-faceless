@@ -141,9 +141,10 @@ function init() {
     const t0 = cue(el.dataset.cue), anim = el.dataset.anim || 'up';
     const o = { el, t0, anim, d: +(el.dataset.d || (anim === 'slam' ? 0.28 : 0.5)), out: el.dataset.out ? cue(el.dataset.out) : Infinity,
       center: el.hasAttribute('data-center'), text: anim === 'type' ? el.textContent : null };
+    if (el.dataset.until) o.d = Math.max(0.15, cue(el.dataset.until) - t0);  // e.g. handwriting paced on the voice
     if (el.hasAttribute('data-punch') || anim === 'slam') punches.push(t0);
     if (el.hasAttribute('data-flash')) flashes.push(t0);
-    const sfx = el.dataset.sfx || (anim === 'slam' ? 'hit' : anim === 'pop' ? 'pop' : anim === 'type' ? 'type' : null);
+    const sfx = el.dataset.sfx || (anim === 'slam' ? 'hit' : anim === 'pop' ? 'pop' : anim === 'type' ? 'type' : anim === 'write' ? 'pen' : null);
     if (sfx && sfx !== 'none' && t0 > 0) EVENTS.push({ t: t0, kind: sfx, d: o.d });
     return o;
   });
@@ -179,6 +180,7 @@ function render(t) {
     else if (anim === 'slam') { op = clamp(p * 3); tr += `scale(${1 + (1 - easeOut(p)) * 0.9})`; fi = p < 1 ? `blur(${(1 - p) * 6}px)` : 'none'; }
     else if (anim === 'left' || anim === 'right') { tr += `translateX(${(1 - ep) * (anim === 'left' ? -140 : 140)}px)`; }
     else if (anim === 'type') { const n = Math.round(a.text.length * clamp((t - t0) / d)); el.textContent = a.text.slice(0, n) + (p < 1 && t >= t0 ? '|' : ''); }
+    else if (anim === 'write') { op = t >= t0 ? 1 : 0; el.style.clipPath = `inset(-30% ${(1 - p) * 106 - 6}% -30% -6%)`; }
     else if (anim === 'draw') { const L = el.getTotalLength ? el.getTotalLength() : 1000; el.style.strokeDasharray = L; el.style.strokeDashoffset = L * (1 - easeInOut(p)); op = t >= t0 ? 1 : 0; }
     if (el.dataset.tilt) tr += ` rotate(${el.dataset.tilt}deg)`;
     if (po > 0) { op *= 1 - po; tr += ` scale(${1 - po * 0.1})`; }
