@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dropshipping ou affiliation</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .cl { left: 345px; } .cr { left: 790px; }
+  .lbl { left: 130px; font-size: 56px; color: var(--gold-d); }
+  .cell { font-size: 50px; }
+</style>
+<script src="../scripts/v35_versus.js"></script>
+<script src="../shared/engine.js"></script>
+<script>
+const fig = (x, y, arms) => `<g stroke="#1b1915" stroke-width="13" fill="none" stroke-linecap="round">
+  <circle cx="${x}" cy="${y}" r="38" fill="#1b1915" stroke="none"/><path d="M${x} ${y + 38} V${y + 150} M${x} ${y + 150} L${x - 28} ${y + 250} M${x} ${y + 150} L${x + 28} ${y + 250} ${arms}"/></g>`;
+window.build = () => {
+  document.getElementById('duel').innerHTML =
+    fig(345, 820, 'M345 900 L300 950 M345 900 L395 860') + fig(790, 820, 'M790 900 L740 860 M790 900 L835 950');
+  document.getElementById('winner').innerHTML = fig(930, 1170, 'M930 1250 L885 1185 M930 1250 L975 1185');
+};
+</script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <div class="margin"></div>
+
+  <section class="scene" data-to="p6">
+    <!-- title -->
+    <div class="w mk" style="left:130px; top:150px; font-size:92px" data-cue="p1.4" data-until="p1.6" data-anim="write">LEQUEL CHOISIR</div>
+    <div class="w cv" style="left:470px; top:265px; font-size:64px; color:var(--gold-d)" data-cue="p1.6" data-until="p1$" data-anim="write" data-tilt="-3">quand tu débutes ?</div>
+
+    <!-- column headers -->
+    <div class="w mk" data-center style="left:345px; top:430px; font-size:52px" data-cue="p1.0" data-until="p1.1" data-anim="write">DROPSHIPPING</div>
+    <div class="w mk" data-center style="left:790px; top:430px; font-size:52px" data-cue="p1.2" data-until="p1.3" data-anim="write">AFFILIATION</div>
+
+    <svg id="draw" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- hook: the duel, already there on the first frame -->
+      <g id="duel" data-cue="-0.5" data-anim="none" data-out="p2-0.1"></g>
+      <text x="567" y="960" text-anchor="middle" font-family="Marker" font-size="120" fill="#d2553f" stroke="none" data-cue="-0.5" data-anim="none" data-out="p2-0.1">VS</text>
+      <!-- table lines -->
+      <path d="M120 515 C 400 508, 700 520, 1010 510" stroke="#1b1915" stroke-width="6" data-cue="p1.3" data-d="0.35" data-anim="draw" data-sfx="pen"/>
+      <path d="M567 420 C 562 700, 572 900, 565 1130" stroke="#1b1915" stroke-width="5" data-cue="p2.0" data-d="0.4" data-anim="draw" data-sfx="none"/>
+      <!-- marks: red cross = hard, gold check = easy -->
+      <g stroke="#d2553f" stroke-width="10">
+        <path d="M500 640 L540 690 M540 640 L500 690" data-cue="p2.15" data-d="0.3" data-anim="draw" data-sfx="pen"/>
+        <path d="M500 850 L540 900 M540 850 L500 900" data-cue="p3.13" data-d="0.3" data-anim="draw" data-sfx="pen"/>
+      </g>
+      <g stroke="#9b7420" stroke-width="11">
+        <path d="M940 668 L960 690 L1000 636" data-cue="p2$-0.1" data-d="0.3" data-anim="draw" data-sfx="check"/>
+        <path d="M940 878 L960 900 L1000 846" data-cue="p3$-0.1" data-d="0.3" data-anim="draw" data-sfx="check"/>
+      </g>
+      <!-- verdict: circle the winner -->
+      <path d="M615 462 C 630 398, 945 392, 990 452 C 1012 508, 900 532, 790 530 C 655 528, 585 492, 640 420" stroke="#d2553f" stroke-width="8" data-cue="p5.9" data-d="0.45" data-anim="draw" data-sfx="pen"/>
+      <g id="winner" data-cue="p5.9" data-anim="pop" data-sfx="ding"></g>
+    </svg>
+
+    <!-- row 1: budget -->
+    <div class="w cv lbl" style="top:540px" data-cue="p2.0" data-until="p2.4" data-anim="write">① le budget</div>
+    <div class="w cv cell" style="left:130px; top:620px" data-cue="p2.8" data-until="p2.15" data-anim="write">boutique, pub, tests</div>
+    <div class="w cv cell" style="left:600px; top:620px" data-cue="p2.18" data-until="p2$" data-anim="write">presque rien</div>
+    <!-- row 2: parcels & returns -->
+    <div class="w cv lbl" style="top:750px" data-cue="p3.0" data-until="p3.8" data-anim="write">② colis, retours</div>
+    <div class="w cv cell" style="left:130px; top:830px" data-cue="p3.11" data-until="p3.13" data-anim="write">pour toi 😩</div>
+    <div class="w cv cell" style="left:600px; top:830px" data-cue="p3.16" data-until="p3$" data-anim="write">la marque gère</div>
+    <!-- row 3: the hardest part -->
+    <div class="w cv lbl" style="top:960px" data-cue="p4.0" data-until="p4.4" data-anim="write">③ le plus dur</div>
+    <div class="w cv cell" style="left:130px; top:1040px" data-cue="p4.7" data-until="p4.10" data-anim="write">trouver LE produit</div>
+    <div class="w cv cell" style="left:600px; top:1040px" data-cue="p4.13" data-until="p4$" data-anim="write">gagner la confiance</div>
+
+    <!-- verdict -->
+    <div class="w" style="left:985px; top:360px; font-size:66px" data-cue="p5.9+0.15" data-anim="pop" data-sfx="none">🏆</div>
+    <div class="hlbar" style="left:122px; top:1225px; width:560px; height:52px" data-grow="p5.0,p5.1+0.2" data-axis="x"></div>
+    <div class="w mk" style="left:130px; top:1170px; font-size:70px" data-cue="p5.0" data-until="p5.2" data-anim="write">MON VERDICT :</div>
+    <div class="w cv" style="left:130px; top:1280px; font-size:56px" data-cue="p5.3" data-until="p5.9" data-anim="write">pour débuter avec peu de risques…</div>
+    <div class="w cv" style="left:130px; top:1360px; font-size:62px; color:var(--red)" data-cue="p5.10" data-until="p5$" data-anim="write" data-tilt="-2">mais il faut être patient.</div>
+  </section>
+
+  <!-- CTA: the post-it -->
+  <section class="scene" data-from="p6">
+    <div class="sticky" data-cue="p6.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:68px" data-cue="p6.3" data-until="p6.7" data-anim="write" data-sfx="none">Tu veux te lancer</div>
+      <div data-center class="w cv ctr" style="top:150px; font-size:68px" data-cue="p6.7" data-until="p6.9" data-anim="write">dans l'affiliation ?</div>
+      <div data-center class="w mk ctr" style="top:250px; font-size:110px" data-cue="p6.9" data-until="p6.10" data-anim="write">écris-moi <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:410px; font-size:72px" data-cue="p6.11" data-until="p6.13" data-anim="write" data-sfx="none">en DM 📩</div>
+      <div data-center class="w cv ctr" style="top:520px; font-size:60px; color:#6e5018" data-cue="p6.13" data-until="p6$" data-anim="write">et je te dis par où commencer.</div>
+    </div>
+    <div class="center" style="top:1380px"><span class="tiny" data-cue="p6.0" style="font-size:28px; color:#8d8577">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
