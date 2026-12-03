@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Top 4 business pour débuter</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .nm { left: 250px; font-size: 66px; } .nt { left: 254px; font-size: 46px; color: var(--gold-d); }
+  .md { position: absolute; left: 930px; font-size: 84px; }
+</style>
+<script src="../scripts/v36_classement.js"></script>
+<script src="../shared/engine.js"></script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <div class="margin"></div>
+
+  <section class="scene" data-to="p7">
+    <div class="w mk" style="left:130px; top:140px; font-size:96px" data-cue="p1.1" data-until="p1.5" data-anim="write">TOP 4 BUSINESS</div>
+    <div class="w cv" style="left:300px; top:262px; font-size:60px; color:var(--gold-d)" data-cue="p1.6" data-until="p1$" data-anim="write" data-tilt="-3">pour débuter : du pire au meilleur</div>
+
+    <svg id="draw" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- the empty ranking, already on the page at frame 0 -->
+      <g data-cue="-0.5" data-anim="none"><circle cx="170" cy="475" r="46" stroke="#1b1915" stroke-width="6"/><text x="170" y="497" text-anchor="middle" font-family="Marker" font-size="60" fill="#1b1915" stroke="none">1</text><path d="M120 605 C 400 600, 700 610, 1010 603" stroke="rgba(27,25,21,.25)" stroke-width="4" stroke-dasharray="14 14"/><circle cx="170" cy="690" r="46" stroke="#1b1915" stroke-width="6"/><text x="170" y="712" text-anchor="middle" font-family="Marker" font-size="60" fill="#1b1915" stroke="none">2</text><path d="M120 820 C 400 815, 700 825, 1010 818" stroke="rgba(27,25,21,.25)" stroke-width="4" stroke-dasharray="14 14"/><circle cx="170" cy="905" r="46" stroke="#1b1915" stroke-width="6"/><text x="170" y="927" text-anchor="middle" font-family="Marker" font-size="60" fill="#1b1915" stroke="none">3</text><path d="M120 1035 C 400 1030, 700 1040, 1010 1033" stroke="rgba(27,25,21,.25)" stroke-width="4" stroke-dasharray="14 14"/><circle cx="170" cy="1120" r="46" stroke="#1b1915" stroke-width="6"/><text x="170" y="1142" text-anchor="middle" font-family="Marker" font-size="60" fill="#1b1915" stroke="none">4</text><path d="M120 1250 C 400 1245, 700 1255, 1010 1248" stroke="rgba(27,25,21,.25)" stroke-width="4" stroke-dasharray="14 14"/></g>
+      <!-- slot 4: crossed out -->
+      <path d="M935 1095 L1000 1160 M1000 1095 L935 1160" stroke="#d2553f" stroke-width="12" data-cue="p2.11" data-d="0.35" data-anim="draw" data-sfx="pen"/>
+      <!-- slot 1: circled -->
+      <path d="M225 455 C 260 395, 700 390, 735 440 C 760 490, 620 505, 470 503 C 300 500, 210 480, 270 415" stroke="#d2553f" stroke-width="8" data-cue="p5.3+0.3" data-d="0.45" data-anim="draw" data-sfx="none"/>
+    </svg>
+    <div class="w mk" style="left:950px; top:400px; font-size:110px; color:var(--red)" data-cue="-0.5" data-anim="none" data-out="p5.1">?</div>
+
+        <div class="w mk nm" style="top:1065px" data-cue="p2.2" data-until="p2.3+0.35" data-anim="write">trading</div>
+    <div class="w cv nt" style="top:1157px; color:var(--red);" data-cue="p2.8" data-until="p2$" data-anim="write">risque de perdre ton argent</div>
+    <div class="w mk nm" style="top:850px" data-cue="p3.2" data-until="p3.3+0.35" data-anim="write">dropshipping</div>
+    <div class="w cv nt" style="top:942px;" data-cue="p3.6" data-until="p3$" data-anim="write">budget pub + gérer les clients</div>
+    <div class="md" style="top:845px" data-cue="p3.3" data-anim="pop" data-sfx="pop">🥉</div>
+    <div class="w mk nm" style="top:635px" data-cue="p4.2" data-until="p4.3+0.35" data-anim="write">freelance</div>
+    <div class="w cv nt" style="top:727px;" data-cue="p4.4" data-until="p4$" data-anim="write">ça marche… mais tu vends ton temps</div>
+    <div class="md" style="top:630px" data-cue="p4.3" data-anim="pop" data-sfx="pop">🥈</div>
+    <div class="hlbar" style="left:240px; top:468px; width:470px; height:44px" data-grow="p5.3,p5.3+0.35" data-axis="x"></div>
+    <div class="w mk nm" style="top:420px" data-cue="p5.2" data-until="p5.3+0.35" data-anim="write">AFFILIATION</div>
+    <div class="w cv nt" style="top:505px; font-size:40px;" data-cue="p5.4" data-until="p5.9" data-anim="write">pas de stock, peu de budget</div>
+    <div class="w cv nt" style="top:548px; font-size:40px;" data-cue="p5.10" data-until="p5$" data-anim="write">tu recommandes ce que tu aimes</div>
+    <div class="md" style="top:415px" data-cue="p5.3" data-anim="pop" data-sfx="ding">🥇</div>
+
+    <div class="w mk" style="left:130px; top:1290px; font-size:66px; color:var(--red)" data-cue="p6.0" data-until="p6.4" data-anim="write">⚠️ SANS RÉGULARITÉ</div>
+    <div class="w cv" style="left:400px; top:1385px; font-size:64px" data-cue="p6.5" data-until="p6$" data-anim="write" data-tilt="-2">ça ne marche pas.</div>
+  </section>
+
+  <!-- CTA: the post-it -->
+  <section class="scene" data-from="p7">
+    <div class="sticky" data-cue="p7.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:68px" data-cue="p7.3" data-until="p7.7" data-anim="write" data-sfx="none">Tu veux te lancer</div>
+      <div data-center class="w cv ctr" style="top:150px; font-size:68px" data-cue="p7.7" data-until="p7.9" data-anim="write">dans l'affiliation ?</div>
+      <div data-center class="w mk ctr" style="top:250px; font-size:110px" data-cue="p7.9" data-until="p7.10" data-anim="write">écris-moi <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:410px; font-size:72px" data-cue="p7.11" data-until="p7.13" data-anim="write" data-sfx="none">en DM 📩</div>
+      <div data-center class="w cv ctr" style="top:520px; font-size:60px; color:#6e5018" data-cue="p7.13" data-until="p6$" data-anim="write">et je te dis par où commencer.</div>
+    </div>
+    <div class="center" style="top:1380px"><span class="tiny" data-cue="p7.0" style="font-size:28px; color:#8d8577">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
