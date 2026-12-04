@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le plan en 3 cases</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .nm { left: 250px; font-size: 66px; } .nt { left: 254px; font-size: 46px; color: var(--gold-d); }
+  .md { position: absolute; left: 930px; font-size: 84px; }
+</style>
+<script src="../scripts/v37_plan.js"></script>
+<script src="../shared/engine.js"></script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <div class="margin"></div>
+
+  <section class="scene" data-to="p7">
+    <div class="w cv" style="left:130px; top:140px; font-size:58px; color:var(--red)" data-cue="p1.0" data-until="p1.7" data-anim="write" data-tilt="-2">tes vidéos ne font aucun clic ?</div>
+    <div class="hlbar" style="left:122px; top:300px; width:830px; height:50px" data-grow="p1.12,p1$+0.3" data-axis="x"></div>
+    <div class="w mk" style="left:130px; top:225px; font-size:82px" data-cue="p1.8" data-until="p1$" data-anim="write">LE PLAN EN 3 CASES</div>
+
+    <svg id="draw" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="110" y="520" width="260" height="380" rx="26" stroke="#1b1915" stroke-width="6" stroke-dasharray="16 12" data-cue="-0.5" data-anim="none"/>
+      <rect x="410" y="520" width="260" height="380" rx="26" stroke="#1b1915" stroke-width="6" stroke-dasharray="16 12" data-cue="-0.5" data-anim="none"/>
+      <rect x="710" y="520" width="260" height="380" rx="26" stroke="#1b1915" stroke-width="6" stroke-dasharray="16 12" data-cue="-0.5" data-anim="none"/>
+      <path d="M255 614 a26 26 0 1 0 0.1 0" stroke="#1b1915" stroke-width="8" data-cue="p2.3" data-d="0.25" data-anim="draw" data-sfx="none"/>
+      <path d="M255 666 V760 M255 760 L232 832 M255 760 L278 832" stroke="#1b1915" stroke-width="8" data-cue="p2.3+0.2" data-d="0.3" data-anim="draw" data-sfx="none"/>
+      <path d="M255 692 L228 738 M255 692 L282 738" stroke="#1b1915" stroke-width="8" data-cue="p2.3+0.4" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <path d="M244 654 Q255 645 266 654" stroke="#1b1915" stroke-width="5" data-cue="p2.3+0.5" data-d="0.15" data-anim="draw" data-sfx="none"/>
+      <path d="M205 585 c -30 0, -30 -40, 0 -40 c 5 -30, 55 -30, 60 0 c 30 -5, 40 35, 10 40 z" stroke="#1b1915" stroke-width="5" data-cue="p2.5" data-d="0.35" data-anim="draw" data-sfx="pen"/>
+      <path d="M215 600 l -8 18 M245 600 l -8 18 M275 600 l -8 18" stroke="#5a7fa8" stroke-width="5" data-cue="p2.7" data-d="0.25" data-anim="draw" data-sfx="none"/>
+      <path d="M500 614 a26 26 0 1 0 0.1 0" stroke="#1b1915" stroke-width="8" data-cue="p3.3" data-d="0.25" data-anim="draw" data-sfx="none"/>
+      <path d="M500 666 V760 M500 760 L477 832 M500 760 L523 832" stroke="#1b1915" stroke-width="8" data-cue="p3.3+0.2" data-d="0.3" data-anim="draw" data-sfx="none"/>
+      <path d="M500 692 L548 712" stroke="#1b1915" stroke-width="8" data-cue="p3.3+0.4" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <path d="M550 680 h60 v60 h-60 z M550 680 l15 -15 h60 l-15 15 M625 665 v60 l-15 15" stroke="#9b7420" stroke-width="5" data-cue="p3.5" data-d="0.35" data-anim="draw" data-sfx="pen"/>
+      <path d="M553 590 L570 608 L600 570" stroke="#9b7420" stroke-width="10" data-cue="p3.8" data-d="0.25" data-anim="draw" data-sfx="check"/>
+      <path d="M615 572 L650 608 M650 572 L615 608" stroke="#d2553f" stroke-width="10" data-cue="p3.13" data-d="0.25" data-anim="draw" data-sfx="pen"/>
+      <path d="M765 640 a22 22 0 1 0 0.1 0" stroke="#1b1915" stroke-width="7" data-cue="p4.4" data-d="0.25" data-anim="draw" data-sfx="none"/>
+      <path d="M765 684 V765 M765 765 L747 830 M765 765 L783 830 M765 705 L740 740 M765 705 L790 740" stroke="#1b1915" stroke-width="7" data-cue="p4.4+0.15" data-d="0.3" data-anim="draw" data-sfx="none"/>
+      <path d="M885 640 a22 22 0 1 0 0.1 0" stroke="#1b1915" stroke-width="7" data-cue="p4.9" data-d="0.25" data-anim="draw" data-sfx="none"/>
+      <path d="M885 684 V765 M885 765 L867 830 M885 765 L903 830 M885 705 L860 740 M885 705 L910 740" stroke="#1b1915" stroke-width="7" data-cue="p4.9+0.15" data-d="0.3" data-anim="draw" data-sfx="none"/>
+      <path d="M745 585 L762 603 L792 565" stroke="#9b7420" stroke-width="10" data-cue="p4.6" data-d="0.25" data-anim="draw" data-sfx="check"/>
+      <path d="M868 568 L902 604 M902 568 L868 604" stroke="#d2553f" stroke-width="10" data-cue="p4$-0.1" data-d="0.25" data-anim="draw" data-sfx="pen"/>
+    </svg>
+        <div class="w mk" data-center style="left:240px; top:448px; font-size:36px" data-cue="p2.0" data-until="p2.4" data-anim="write">① PROBLÈME</div>
+    <div class="w cv" data-center style="left:240px; top:915px; font-size:44px;" data-cue="p2.7" data-until="p2.9" data-anim="write">ce que ton</div>
+    <div class="w cv" data-center style="left:240px; top:963px; font-size:44px;" data-cue="p2.9" data-until="p2.11" data-anim="write">audience vit</div>
+    <div class="w cv" data-center style="left:240px; top:1011px; font-size:44px; color:var(--red);" data-cue="p2.12" data-until="p2$" data-anim="write">pas le produit</div>
+    <div class="w mk" data-center style="left:540px; top:448px; font-size:36px" data-cue="p3.0" data-until="p3.5" data-anim="write">② TON TEST</div>
+    <div class="w cv" data-center style="left:540px; top:915px; font-size:44px;" data-cue="p3.6" data-until="p3.9" data-anim="write">ce qui marche</div>
+    <div class="w cv" data-center style="left:540px; top:963px; font-size:44px; color:var(--red);" data-cue="p3.10" data-until="p3$" data-anim="write">+ les défauts</div>
+    <div class="w mk" data-center style="left:840px; top:448px; font-size:36px" data-cue="p4.0" data-until="p4.4" data-anim="write">③ POUR QUI</div>
+    <div class="w cv" data-center style="left:840px; top:915px; font-size:44px;" data-cue="p4.3" data-until="p4.6" data-anim="write">pour qui oui ✓</div>
+    <div class="w cv" data-center style="left:840px; top:963px; font-size:44px; color:var(--red);" data-cue="p4.7" data-until="p4$" data-anim="write">pour qui non ✗</div>
+
+    <div class="hlbar" style="left:122px; top:1150px; width:820px; height:48px" data-grow="p5.6,p5.6+0.35" data-axis="x"></div>
+    <div class="w mk" style="left:130px; top:1085px; font-size:64px" data-cue="p5.0" data-until="p5.6" data-anim="write">DÉFAUTS → CONFIANCE ❤️</div>
+    <div class="w cv" style="left:420px; top:1185px; font-size:64px; color:var(--gold-d)" data-cue="p5.11" data-until="p5$" data-anim="write" data-tilt="-2">→ envie de cliquer 🔗</div>
+    <div class="w cv" style="left:130px; top:1300px; font-size:58px; color:var(--red)" data-cue="p6.1" data-until="p6$" data-anim="write">⚠️ dis toujours : « lien affilié »</div>
+  </section>
+
+  <!-- CTA: the post-it -->
+  <section class="scene" data-from="p7">
+    <div class="sticky" data-cue="p7.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:68px" data-cue="p7.3" data-until="p7.7" data-anim="write" data-sfx="none">Tu veux te lancer</div>
+      <div data-center class="w cv ctr" style="top:150px; font-size:68px" data-cue="p7.7" data-until="p7.9" data-anim="write">dans l'affiliation ?</div>
+      <div data-center class="w mk ctr" style="top:250px; font-size:110px" data-cue="p7.9" data-until="p7.10" data-anim="write">écris-moi <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:410px; font-size:72px" data-cue="p7.11" data-until="p7.13" data-anim="write" data-sfx="none">en DM 📩</div>
+      <div data-center class="w cv ctr" style="top:520px; font-size:60px; color:#6e5018" data-cue="p7.13" data-until="p6$" data-anim="write">et je te dis par où commencer.</div>
+    </div>
+    <div class="center" style="top:1380px"><span class="tiny" data-cue="p7.0" style="font-size:28px; color:#8d8577">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
