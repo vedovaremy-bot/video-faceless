@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Instagram vs en vrai</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .nm { left: 250px; font-size: 66px; } .nt { left: 254px; font-size: 46px; color: var(--gold-d); }
+  .md { position: absolute; left: 930px; font-size: 84px; }
+</style>
+<script src="../scripts/v38_insta.js"></script>
+<script src="../shared/engine.js"></script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <div class="margin"></div>
+
+  <section class="scene" data-to="p6">
+    <svg id="draw" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g data-cue="-0.5" data-anim="none" stroke="#1b1915" stroke-width="6"><rect x="130" y="430" width="380" height="380" rx="10" stroke-dasharray="16 12"/><rect x="580" y="430" width="380" height="380" rx="10" stroke-dasharray="16 12"/><path d="M545 330 C 540 600, 550 900, 545 1160" stroke-width="5"/></g>
+      <path d="M455 500 a32 32 0 1 0 0.1 0" stroke="#d9a93a" stroke-width="6" data-cue="p2.6" data-d="0.3" data-anim="draw" data-sfx="pen"/>
+      <path d="M420 470 l-18 -16 M455 455 v-22 M490 470 l18 -16 M500 505 h22" stroke="#d9a93a" stroke-width="5" data-cue="p2.6+0.2" data-d="0.25" data-anim="draw" data-sfx="none"/>
+      <path d="M150 770 q 30 -18 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" stroke="#5a7fa8" stroke-width="6" data-cue="p2.7" data-d="0.35" data-anim="draw" data-sfx="none"/>
+      <path d="M205 760 Q 195 650 225 560 M225 560 q -40 -10 -60 20 M225 560 q 40 -15 65 10 M225 560 q -15 -35 -45 -40 M225 560 q 20 -35 50 -30" stroke="#1b1915" stroke-width="6" data-cue="p2.7+0.1" data-d="0.4" data-anim="draw" data-sfx="none"/>
+      <path d="M300 640 h120 v68 h-120 z M285 714 h150" stroke="#1b1915" stroke-width="6" data-cue="p2.4" data-d="0.35" data-anim="draw" data-sfx="pen"/>
+      <path d="M600 720 H940 M620 720 V800 M920 720 V800" stroke="#1b1915" stroke-width="6" data-cue="p3.4" data-d="0.35" data-anim="draw" data-sfx="pen"/>
+      <path d="M630 640 h120 v72 h-120 z M615 716 h150" stroke="#1b1915" stroke-width="6" data-cue="p3.6" data-d="0.3" data-anim="draw" data-sfx="none"/>
+      <path d="M790 676 h80 v40 h-80 z M800 688 h60 M800 700 h50" stroke="#9b7420" stroke-width="5" data-cue="p3.8" data-d="0.3" data-anim="draw" data-sfx="pen"/>
+      <path d="M640 1100 v55 M665 1100 v55 M690 1100 v55 M715 1100 v55 M630 1145 L728 1110" stroke="#1b1915" stroke-width="6" data-cue="p4.16" data-d="0.45" data-anim="draw" data-sfx="pen"/>
+      <path d="M770 1100 v55 M795 1100 v55 M820 1100 v55 M845 1100 v55 M760 1145 L858 1110" stroke="#1b1915" stroke-width="6" data-cue="p4.16+0.4" data-d="0.45" data-anim="draw" data-sfx="none"/>
+      <path d="M140 440 L500 1150" stroke="#d2553f" stroke-width="12" data-cue="p5.0" data-d="0.3" data-anim="draw" data-sfx="pen"/>
+      <path d="M500 440 L140 1150" stroke="#d2553f" stroke-width="12" data-cue="p5.1" data-d="0.3" data-anim="draw" data-sfx="none"/>
+    </svg>
+    <div class="w mk" data-center style="left:540px; top:150px; font-size:92px;" data-cue="p1.0" data-until="p1.1" data-anim="write">L'AFFILIATION…</div>
+    <div class="w mk" data-center style="left:320px; top:345px; font-size:46px;" data-cue="p1.1" data-until="p1.3" data-anim="write">INSTAGRAM 📸</div>
+    <div class="w mk" data-center style="left:775px; top:345px; font-size:46px;" data-cue="p1.4" data-until="p1$" data-anim="write">EN VRAI 🙃</div>
+    <div class="w mk" data-center style="left:545px; top:575px; font-size:64px; color:var(--red); background:var(--paper); padding:0 6px" data-cue="-0.5" data-anim="none">VS</div>
+    <div class="w cv" data-center style="left:320px; top:822px; font-size:50px;" data-cue="p2.3" data-until="p2.7" data-anim="write">ordi sur la plage</div>
+    <div class="w cv" data-center style="left:320px; top:880px; font-size:50px; color:var(--gold-d);" data-cue="p2.8" data-until="p2$" data-anim="write">💸 en dormant</div>
+    <div class="w" data-center style="left:280px; top:455px; font-size:54px" data-cue="p2.10" data-anim="pop" data-sfx="pop">💸</div>
+    <div class="w" data-center style="left:395px; top:572px; font-size:50px" data-cue="p2.15" data-anim="pop" data-sfx="none">😴</div>
+    <div class="w cv" data-center style="left:775px; top:822px; font-size:50px;" data-cue="p3.3" data-until="p3.6" data-anim="write">table de cuisine</div>
+    <div class="w cv" data-center style="left:775px; top:880px; font-size:46px; color:var(--red);" data-cue="p3.10" data-until="p3$" data-anim="write">presque 0 vue au début</div>
+    <div class="w" data-center style="left:900px; top:640px; font-size:56px" data-cue="p3.7" data-anim="pop" data-sfx="none">☕</div>
+    <div class="w cv" data-center style="left:320px; top:960px; font-size:54px;" data-cue="p4.3" data-until="p4.6" data-anim="write">« 3 clics et</div>
+    <div class="w cv" data-center style="left:320px; top:1025px; font-size:54px;" data-cue="p4.6" data-until="p4.9" data-anim="write">c'est fait »</div>
+    <div class="w cv" data-center style="left:775px; top:960px; font-size:54px;" data-cue="p4.13" data-until="p4.15" data-anim="write">des semaines</div>
+    <div class="w cv" data-center style="left:775px; top:1020px; font-size:54px;" data-cue="p4.15" data-until="p4.16+0.1" data-anim="write" data-sfx="none">de tests</div>
+    <div class="w mk" style="left:130px; top:1200px; font-size:56px;" data-cue="p5.0" data-until="p5.2" data-anim="write">LA VÉRITÉ :</div>
+    <div class="hlbar" style="left:122px; top:1318px; width:800px; height:50px" data-grow="p5.7,p5.7+0.35" data-axis="x"></div>
+    <div class="w mk" style="left:130px; top:1270px; font-size:70px;" data-cue="p5.3" data-until="p5$" data-anim="write">RÉGULARITÉ &gt; CHANCE</div>
+  </section>
+
+  <!-- CTA: the post-it -->
+  <section class="scene" data-from="p6">
+    <div class="sticky" data-cue="p6.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:68px" data-cue="p6.3" data-until="p6.7" data-anim="write" data-sfx="none">Tu veux te lancer</div>
+      <div data-center class="w cv ctr" style="top:150px; font-size:68px" data-cue="p6.7" data-until="p6.9" data-anim="write">dans l'affiliation ?</div>
+      <div data-center class="w mk ctr" style="top:250px; font-size:110px" data-cue="p6.9" data-until="p6.10" data-anim="write">écris-moi <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:410px; font-size:72px" data-cue="p6.11" data-until="p6.13" data-anim="write" data-sfx="none">en DM 📩</div>
+      <div data-center class="w cv ctr" style="top:520px; font-size:60px; color:#6e5018" data-cue="p6.13" data-until="p6$" data-anim="write">et je te dis par où commencer.</div>
+    </div>
+    <div class="center" style="top:1380px"><span class="tiny" data-cue="p6.0" style="font-size:28px; color:#8d8577">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
