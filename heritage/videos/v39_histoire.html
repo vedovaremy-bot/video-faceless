@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tom et Sam</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .nm { left: 250px; font-size: 66px; } .nt { left: 254px; font-size: 46px; color: var(--gold-d); }
+  .md { position: absolute; left: 930px; font-size: 84px; }
+</style>
+<script src="../scripts/v39_histoire.js"></script>
+<script src="../shared/engine.js"></script>
+<script>
+window.onFrame = (t, { clamp, cue }) => {
+  // Tom gives up: greyed out
+  document.getElementById('tomfig').style.opacity = t > cue('p2$') ? 0.3 : 1;
+  // Sam ticks one day after another
+  const a = cue('p3.9'), b = cue('p5.3'), ticks = document.querySelectorAll('#ticks path');
+  ticks.forEach((p, i) => { const ti = a + (b - a) * i / ticks.length, k = clamp((t - ti) / 0.15);
+    const L = 60; p.style.opacity = k > 0 ? 1 : 0; p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - k); });
+};
+</script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <div class="margin"></div>
+
+  <section class="scene" data-to="p7">
+    <svg id="draw" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g id="tomfig" stroke="#1b1915" stroke-width="12" data-cue="-0.5" data-anim="none"><circle cx="200" cy="520" r="26" fill="#1b1915" stroke="none"/><path d="M200 546 V640 M200 640 L176 720 M200 640 L224 720 M200 570 L170 615 M200 570 L230 615"/></g>
+      <g id="samfig" stroke="#1b1915" stroke-width="12" data-cue="-0.5" data-anim="none"><circle cx="200" cy="880" r="26" fill="#1b1915" stroke="none"/><path d="M200 906 V1000 M200 1000 L176 1080 M200 1000 L224 1080 M200 930 L170 975 M200 930 L230 975"/></g>
+      <path d="M120 760 C 400 752, 700 765, 1010 755" stroke="rgba(27,25,21,.25)" stroke-width="4" data-cue="-0.5" data-d="0.1" data-anim="draw" data-sfx="none" stroke-dasharray="14 14"/>
+      <rect x="300" y="525" width="48" height="78" rx="8" stroke="#1b1915" stroke-width="5" data-cue="p2.1+0.00" data-d="0.2" data-anim="draw" data-sfx="none" data-out="p2.16+0.3"/>
+      <rect x="366" y="525" width="48" height="78" rx="8" stroke="#1b1915" stroke-width="5" data-cue="p2.1+0.07" data-d="0.2" data-anim="draw" data-sfx="none" data-out="p2.16+0.3"/>
+      <rect x="432" y="525" width="48" height="78" rx="8" stroke="#1b1915" stroke-width="5" data-cue="p2.1+0.14" data-d="0.2" data-anim="draw" data-sfx="none" data-out="p2.16+0.3"/>
+      <rect x="498" y="525" width="48" height="78" rx="8" stroke="#1b1915" stroke-width="5" data-cue="p2.1+0.21" data-d="0.2" data-anim="draw" data-sfx="none" data-out="p2.16+0.3"/>
+      <rect x="564" y="525" width="48" height="78" rx="8" stroke="#1b1915" stroke-width="5" data-cue="p2.1+0.28" data-d="0.2" data-anim="draw" data-sfx="none" data-out="p2.16+0.3"/>
+      <rect x="630" y="525" width="48" height="78" rx="8" stroke="#1b1915" stroke-width="5" data-cue="p2.1+0.35" data-d="0.2" data-anim="draw" data-sfx="none" data-out="p2.16+0.3"/>
+      <rect x="696" y="525" width="48" height="78" rx="8" stroke="#1b1915" stroke-width="5" data-cue="p2.1+0.42" data-d="0.2" data-anim="draw" data-sfx="none" data-out="p2.16+0.3"/>
+      <rect x="762" y="525" width="48" height="78" rx="8" stroke="#1b1915" stroke-width="5" data-cue="p2.1+0.49" data-d="0.2" data-anim="draw" data-sfx="none" data-out="p2.16+0.3"/>
+      <rect x="828" y="525" width="48" height="78" rx="8" stroke="#1b1915" stroke-width="5" data-cue="p2.1+0.56" data-d="0.2" data-anim="draw" data-sfx="none" data-out="p2.16+0.3"/>
+      <rect x="894" y="525" width="48" height="78" rx="8" stroke="#1b1915" stroke-width="5" data-cue="p2.1+0.63" data-d="0.2" data-anim="draw" data-sfx="none" data-out="p2.16+0.3"/>
+      <rect x="300" y="880" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.000" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="366" y="880" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.012" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="432" y="880" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.024" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="498" y="880" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.036" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="564" y="880" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.048" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="630" y="880" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.060" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="696" y="880" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.072" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="762" y="880" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.084" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="828" y="880" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.096" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="894" y="880" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.108" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="300" y="942" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.120" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="366" y="942" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.132" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="432" y="942" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.144" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="498" y="942" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.156" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="564" y="942" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.168" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="630" y="942" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.180" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="696" y="942" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.192" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="762" y="942" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.204" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="828" y="942" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.216" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="894" y="942" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.228" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="300" y="1004" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.240" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="366" y="1004" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.252" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="432" y="1004" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.264" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="498" y="1004" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.276" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="564" y="1004" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.288" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="630" y="1004" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.300" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="696" y="1004" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.312" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="762" y="1004" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.324" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="828" y="1004" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.336" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <rect x="894" y="1004" width="46" height="46" rx="6" stroke="#1b1915" stroke-width="4" data-cue="p3.7+0.348" data-d="0.2" data-anim="draw" data-sfx="none"/>
+      <g id="ticks" stroke="#9b7420" stroke-width="7"><path d="M306 904 L318 916 L340 888" style="opacity:0"/><path d="M372 904 L384 916 L406 888" style="opacity:0"/><path d="M438 904 L450 916 L472 888" style="opacity:0"/><path d="M504 904 L516 916 L538 888" style="opacity:0"/><path d="M570 904 L582 916 L604 888" style="opacity:0"/><path d="M636 904 L648 916 L670 888" style="opacity:0"/><path d="M702 904 L714 916 L736 888" style="opacity:0"/><path d="M768 904 L780 916 L802 888" style="opacity:0"/><path d="M834 904 L846 916 L868 888" style="opacity:0"/><path d="M900 904 L912 916 L934 888" style="opacity:0"/><path d="M306 966 L318 978 L340 950" style="opacity:0"/><path d="M372 966 L384 978 L406 950" style="opacity:0"/><path d="M438 966 L450 978 L472 950" style="opacity:0"/><path d="M504 966 L516 978 L538 950" style="opacity:0"/><path d="M570 966 L582 978 L604 950" style="opacity:0"/><path d="M636 966 L648 978 L670 950" style="opacity:0"/><path d="M702 966 L714 978 L736 950" style="opacity:0"/><path d="M768 966 L780 978 L802 950" style="opacity:0"/><path d="M834 966 L846 978 L868 950" style="opacity:0"/><path d="M900 966 L912 978 L934 950" style="opacity:0"/><path d="M306 1028 L318 1040 L340 1012" style="opacity:0"/><path d="M372 1028 L384 1040 L406 1012" style="opacity:0"/><path d="M438 1028 L450 1040 L472 1012" style="opacity:0"/><path d="M504 1028 L516 1040 L538 1012" style="opacity:0"/><path d="M570 1028 L582 1040 L604 1012" style="opacity:0"/><path d="M636 1028 L648 1040 L670 1012" style="opacity:0"/><path d="M702 1028 L714 1040 L736 1012" style="opacity:0"/><path d="M768 1028 L780 1040 L802 1012" style="opacity:0"/><path d="M834 1028 L846 1040 L868 1012" style="opacity:0"/><path d="M900 1028 L912 1040 L934 1012" style="opacity:0"/></g>
+      <g stroke="#1b1915" stroke-width="7" data-cue="p5.7+0.00" data-anim="pop" data-sfx="pop"><circle cx="760" cy="1140" r="11.700000000000001" fill="#1b1915" stroke="none"/><path d="M760 1151.7 V1194.0 M760 1194.0 L749.2 1230.0 M760 1194.0 L770.8 1230.0 M760 1162.5 L746.5 1182.75 M760 1162.5 L773.5 1182.75"/></g>
+      <g stroke="#1b1915" stroke-width="7" data-cue="p5.7+0.15" data-anim="pop" data-sfx="none"><circle cx="840" cy="1140" r="11.700000000000001" fill="#1b1915" stroke="none"/><path d="M840 1151.7 V1194.0 M840 1194.0 L829.2 1230.0 M840 1194.0 L850.8 1230.0 M840 1162.5 L826.5 1182.75 M840 1162.5 L853.5 1182.75"/></g>
+      <g stroke="#1b1915" stroke-width="7" data-cue="p5.7+0.30" data-anim="pop" data-sfx="none"><circle cx="920" cy="1140" r="11.700000000000001" fill="#1b1915" stroke="none"/><path d="M920 1151.7 V1194.0 M920 1194.0 L909.2 1230.0 M920 1194.0 L930.8 1230.0 M920 1162.5 L906.5 1182.75 M920 1162.5 L933.5 1182.75"/></g>
+      <path d="M135 1362 C 300 1356, 480 1366, 620 1354" stroke="#d2553f" stroke-width="9" data-cue="p6.7" data-d="0.3" data-anim="draw" data-sfx="pen"/>
+    </svg>
+    <div class="w mk" style="left:130px; top:150px; font-size:74px;" data-cue="p1.0" data-until="p1$" data-anim="write">2 amis · le même jour 📅</div>
+    <div class="w" style="left:130px; top:265px; font-size:26px; font-family:Inter; color:#8d8577" data-cue="p1.0" data-anim="none">histoire illustrative</div>
+    <div class="w mk" style="left:130px; top:410px; font-size:52px;" data-cue="p2.0" data-until="p2.0+0.3" data-anim="write">TOM</div>
+    <div class="w cv" style="left:300px; top:612px; font-size:54px; color:var(--red);" data-cue="p2.4" data-until="p2.5+0.2" data-anim="write">0 vue 👀</div>
+    <div class="w cv" style="left:300px; top:675px; font-size:50px;" data-cue="p2.8" data-until="p2$" data-anim="write" data-tilt="-2" data-out="p5.12">« ça marche pas… j'arrête. »</div>
+    <div class="w cv" style="left:300px; top:675px; font-size:50px; color:#8d8577;" data-cue="p5.12" data-until="p5$" data-anim="write" data-tilt="-2">recommence à zéro…</div>
+    <div class="w mk" style="left:130px; top:795px; font-size:52px;" data-cue="p3.0" data-until="p3.0+0.3" data-anim="write">SAM</div>
+    <div class="w cv" style="left:300px; top:800px; font-size:46px; color:var(--gold-d);" data-cue="p3.1" data-until="p3$" data-anim="write">0 vue aussi… mais 1 vidéo / jour</div>
+    <div class="w cv" style="left:300px; top:1080px; font-size:46px;" data-cue="p4.0" data-until="p4.2" data-anim="write">✗ erreurs</div>
+    <div class="w cv" style="left:300px; top:1135px; font-size:46px;" data-cue="p4.3" data-until="p4.6" data-anim="write">✏️ accroches</div>
+    <div class="w cv" style="left:300px; top:1190px; font-size:46px;" data-cue="p4.7" data-until="p4$" data-anim="write">📈 il apprend</div>
+    <div class="w cv" style="left:540px; top:1235px; font-size:46px; color:var(--gold-d);" data-cue="p5.0" data-until="p5.3" data-anim="write" data-tilt="-3">6 mois plus tard</div>
+    <div class="w" style="left:740px; top:1062px; font-size:40px" data-cue="p5.11+0.00" data-anim="pop" data-sfx="like">❤️</div><div class="w" style="left:820px; top:1062px; font-size:40px" data-cue="p5.11+0.12" data-anim="pop" data-sfx="none">❤️</div><div class="w" style="left:900px; top:1062px; font-size:40px" data-cue="p5.11+0.24" data-anim="pop" data-sfx="none">❤️</div>
+    <div class="w mk" style="left:130px; top:1300px; font-size:70px;" data-cue="p6.3" data-until="p6.7" data-anim="write">PAS LE TALENT.</div>
+    <div class="hlbar" style="left:122px; top:1440px; width:860px; height:50px" data-grow="p6.10,p6$+0.2" data-axis="x"></div>
+    <div class="w mk" style="left:130px; top:1385px; font-size:78px;" data-cue="p6.8" data-until="p6$" data-anim="write">IL N'A PAS ARRÊTÉ.</div>
+  </section>
+
+  <!-- CTA: the post-it -->
+  <section class="scene" data-from="p7">
+    <div class="sticky" data-cue="p7.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:68px" data-cue="p7.3" data-until="p7.7" data-anim="write" data-sfx="none">Tu veux te lancer</div>
+      <div data-center class="w cv ctr" style="top:150px; font-size:68px" data-cue="p7.7" data-until="p7.9" data-anim="write">dans l'affiliation ?</div>
+      <div data-center class="w mk ctr" style="top:250px; font-size:110px" data-cue="p7.9" data-until="p7.10" data-anim="write">écris-moi <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:410px; font-size:72px" data-cue="p7.11" data-until="p7.13" data-anim="write" data-sfx="none">en DM 📩</div>
+      <div data-center class="w cv ctr" style="top:520px; font-size:60px; color:#6e5018" data-cue="p7.13" data-until="p6$" data-anim="write">et je te dis par où commencer.</div>
+    </div>
+    <div class="center" style="top:1380px"><span class="tiny" data-cue="p7.0" style="font-size:28px; color:#8d8577">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
