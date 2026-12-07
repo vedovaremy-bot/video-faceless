@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le filtre à produits</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .nm { left: 250px; font-size: 66px; } .nt { left: 254px; font-size: 46px; color: var(--gold-d); }
+  .md { position: absolute; left: 930px; font-size: 84px; }
+  .item { position: absolute; left: 0; top: 0; font-size: 74px; line-height: 1; transform-origin: center; }
+  .nx { position: absolute; left: 0; top: 0; font-family: "Marker"; font-size: 60px; color: var(--red); }
+</style>
+<script src="../scripts/v40_filtre.js"></script>
+<script src="../shared/engine.js"></script>
+<script>
+// which filter each product fails at (0 = passes all three)
+const FAIL = [1, 1, 2, 3, 3, 0];
+const STAGE = [ [165, 245, 325, 405, 485, 565], [240, 320, 400, 480], [290, 365, 440], [365] ];
+const SY = [495, 785, 945, 1100];
+window.onFrame = (t, { clamp, easeInOut, cue }) => {
+  const T = [cue('p2$') - 0.05, cue('p3$') - 0.05, cue('p4$') - 0.05], fin = cue('p5.4');
+  const items = document.querySelectorAll('.item'), xs = document.querySelectorAll('.nx');
+  items.forEach((el, i) => {
+    let st = 0; while (st < 3 && t >= T[st] && FAIL[i] !== st + 1) st++;
+    // index of this item among the survivors of stage st
+    const surv = s => FAIL.map((f, j) => (f === 0 || f > s) ? j : -1).filter(j => j >= 0);
+    const pos = s => { const l = surv(s), k = l.indexOf(i); return [STAGE[s][Math.max(0, k)], SY[s]]; };
+    let x, y, rot = 0, op = 1, sc = 1;
+    const prev = Math.min(st, 3);
+    if (st > 0) { const p = easeInOut(clamp((t - T[st - 1]) / 0.6)), a = pos(st - 1), b = pos(st); x = a[0] + (b[0] - a[0]) * p; y = a[1] + (b[1] - a[1]) * p; }
+    else [x, y] = pos(0);
+    const f = FAIL[i];
+    if (f && t >= T[f - 1]) { // bounces on the filter, then is thrown out
+      const k = clamp((t - T[f - 1]) / 0.7), dir = (i % 2 ? 1 : -1), base = pos(f - 1), ly = [700, 860, 1020][f - 1] - 40;
+      x = base[0] + dir * 260 * easeInOut(k); y = base[1] + (ly - base[1]) * clamp(k * 3) - 80 * Math.sin(Math.PI * k);
+      rot = dir * 200 * k; op = 1 - clamp((k - 0.5) * 2);
+      const xe = xs[i], q = clamp((t - T[f - 1]) / 0.25) * (1 - clamp((t - T[f - 1] - 0.9) / 0.3));
+      xe.style.opacity = q; xe.style.transform = `translate(${base[0] - 22}px, ${ly - 50}px)`;
+    } else xs[i].style.opacity = 0;
+    if (!f && t >= fin) { const k = easeInOut(clamp((t - fin) / 0.5)); y = SY[3] + 90 * k; sc = 1 + 0.35 * k; }
+    el.style.opacity = op;
+    el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${rot}deg) scale(${sc})`;
+  });
+};
+</script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <div class="margin"></div>
+
+  <section class="scene" data-to="p6">
+    <svg id="draw" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 560 L410 1150 L410 1230 M600 560 L320 1150 L320 1230" stroke="none"/>
+      <g data-cue="-0.5" data-anim="none" stroke="#1b1915" stroke-width="7"><path d="M120 560 L320 1150 L320 1235"/><path d="M610 560 L410 1150 L410 1235"/><path d="M110 560 H630" stroke-width="5" stroke-dasharray="4 14"/></g>
+      <path d="M167 700 L563 700" stroke="#d9a93a" stroke-width="7" data-cue="p2.0" data-d="0.3" data-anim="draw" data-sfx="pen" stroke-dasharray="18 10"/>
+      <path d="M583 700 L620 700" stroke="rgba(155,116,32,.6)" stroke-width="4" data-cue="p2.0+0.2" data-d="0.2" data-anim="draw" data-sfx="none" stroke-dasharray="6 10"/>
+      <path d="M222 860 L508 860" stroke="#d9a93a" stroke-width="7" data-cue="p3.0" data-d="0.3" data-anim="draw" data-sfx="pen" stroke-dasharray="18 10"/>
+      <path d="M528 860 L620 860" stroke="rgba(155,116,32,.6)" stroke-width="4" data-cue="p3.0+0.2" data-d="0.2" data-anim="draw" data-sfx="none" stroke-dasharray="6 10"/>
+      <path d="M276 1020 L454 1020" stroke="#d9a93a" stroke-width="7" data-cue="p4.0" data-d="0.3" data-anim="draw" data-sfx="pen" stroke-dasharray="18 10"/>
+      <path d="M474 1020 L620 1020" stroke="rgba(155,116,32,.6)" stroke-width="4" data-cue="p4.0+0.2" data-d="0.2" data-anim="draw" data-sfx="none" stroke-dasharray="6 10"/>
+    </svg>
+    <div class="item">💄</div><div class="item">📱</div><div class="item">☕</div><div class="item">📦</div><div class="item">🏋️</div><div class="item">🎧</div><div class="nx">✗</div><div class="nx">✗</div><div class="nx">✗</div><div class="nx">✗</div><div class="nx">✗</div><div class="nx">✗</div>
+    <div class="w cv" style="left:630px; top:638px; font-size:50px; color:var(--pen);" data-cue="p2.3" data-until="p2.6" data-anim="write">① tu l'utilises,</div>
+    <div class="w cv" style="left:630px; top:690px; font-size:50px; color:var(--gold-d);" data-cue="p2.7" data-until="p2$" data-anim="write">ou tu peux tester ?</div>
+    <div class="w cv" style="left:630px; top:798px; font-size:50px; color:var(--pen);" data-cue="p3.3" data-until="p3.7" data-anim="write">② il règle un vrai</div>
+    <div class="w cv" style="left:630px; top:850px; font-size:50px; color:var(--gold-d);" data-cue="p3.7" data-until="p3$" data-anim="write">problème ?</div>
+    <div class="w cv" style="left:630px; top:958px; font-size:50px; color:var(--pen);" data-cue="p4.3" data-until="p4.10" data-anim="write">③ tu le dirais à un</div>
+    <div class="w cv" style="left:630px; top:1010px; font-size:50px; color:var(--gold-d);" data-cue="p4.10" data-until="p4$" data-anim="write">ami, même sans lien ?</div>
+    <div class="w mk" style="left:130px; top:135px; font-size:92px;" data-cue="p1.0" data-until="p1.2" data-anim="write">QUEL PRODUIT</div>
+    <div class="w cv" style="left:600px; top:245px; font-size:66px; color:var(--gold-d);" data-cue="p1.2" data-until="p1.5" data-anim="write" data-tilt="-3">recommander ?</div>
+    <div class="w cv" style="left:130px; top:330px; font-size:50px;" data-cue="p1.6" data-until="p1$" data-anim="write">passe-le dans ce filtre 👇</div>
+    <div class="w mk" style="left:130px; top:1290px; font-size:62px;" data-cue="p5.0" data-until="p5.8" data-anim="write">✓ ✓ ✓ = tu peux en parler</div>
+    <div class="hlbar" style="left:122px; top:1350px; width:850px; height:40px" data-grow="p5.4,p5.4+0.3" data-axis="x"></div>
+    <div class="w cv" style="left:420px; top:1395px; font-size:64px; color:var(--red);" data-cue="p5.9" data-until="p5$" data-anim="write" data-tilt="-2">sinon → au suivant.</div>
+    <div class="w" style="left:440px; top:1130px; font-size:64px" data-cue="p5.4" data-anim="pop" data-sfx="ding">⭐</div>
+    <i data-sfx-at="p2$-0.05|pop;p3$-0.05|pop;p4$-0.05|pop"></i>
+  </section>
+
+  <!-- CTA: the post-it -->
+  <section class="scene" data-from="p6">
+    <div class="sticky" data-cue="p6.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:68px" data-cue="p6.3" data-until="p6.7" data-anim="write" data-sfx="none">Tu veux te lancer</div>
+      <div data-center class="w cv ctr" style="top:150px; font-size:68px" data-cue="p6.7" data-until="p6.9" data-anim="write">dans l'affiliation ?</div>
+      <div data-center class="w mk ctr" style="top:250px; font-size:110px" data-cue="p6.9" data-until="p6.10" data-anim="write">écris-moi <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:410px; font-size:72px" data-cue="p6.11" data-until="p6.13" data-anim="write" data-sfx="none">en DM 📩</div>
+      <div data-center class="w cv ctr" style="top:520px; font-size:60px; color:#6e5018" data-cue="p6.13" data-until="p6$" data-anim="write">et je te dis par où commencer.</div>
+    </div>
+    <div class="center" style="top:1380px"><span class="tiny" data-cue="p6.0" style="font-size:28px; color:#8d8577">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
