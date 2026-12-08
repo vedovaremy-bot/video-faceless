@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>30 minutes par jour</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .nm { left: 250px; font-size: 66px; } .nt { left: 254px; font-size: 46px; color: var(--gold-d); }
+  .md { position: absolute; left: 930px; font-size: 84px; }
+</style>
+<script src="../scripts/v41_scroll.js"></script>
+<script src="../shared/engine.js"></script>
+<script>
+window.onFrame = (t, { cue }) => {
+  // endless feed... until you decide to create
+  const stop = cue('p2.8'), tt = Math.min(t, stop);
+  document.getElementById('feed').setAttribute('transform', `translate(0 ${450 - (tt * 260) % 900})`);
+  document.getElementById('feed').style.opacity = t < stop ? 1 : 0.25;
+};
+</script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <div class="margin"></div>
+
+  <section class="scene" data-to="p6">
+    <svg id="draw" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <defs><clipPath id="scr"><rect x="160" y="440" width="260" height="500" rx="10"/></clipPath></defs>
+      <g data-cue="-0.5" data-anim="none"><rect x="140" y="390" width="300" height="600" rx="44" stroke="#1b1915" stroke-width="9"/>
+        <path d="M250 415 h80" stroke="#1b1915" stroke-width="8"/><circle cx="290" cy="965" r="12" stroke="#1b1915" stroke-width="5"/>
+        <g clip-path="url(#scr)"><g id="feed"><g transform="translate(0 0)"><rect x="175" y="0" width="230" height="160" rx="14" stroke="#1b1915" stroke-width="4" fill="#fffaf0"/><rect x="190" y="15" width="70" height="70" rx="8" fill="#f2c9bd" stroke="none"/><path d="M275 30 h110 M275 55 h80 M190 110 h190 M190 135 h140" stroke="#bdb6a8" stroke-width="8"/><text x="370" y="96" font-size="30" stroke="none" fill="#d2553f">♥</text></g><g transform="translate(0 180)"><rect x="175" y="0" width="230" height="160" rx="14" stroke="#1b1915" stroke-width="4" fill="#fffaf0"/><rect x="190" y="15" width="70" height="70" rx="8" fill="#cfe0f0" stroke="none"/><path d="M275 30 h110 M275 55 h80 M190 110 h190 M190 135 h140" stroke="#bdb6a8" stroke-width="8"/><text x="370" y="96" font-size="30" stroke="none" fill="#d2553f">♥</text></g><g transform="translate(0 360)"><rect x="175" y="0" width="230" height="160" rx="14" stroke="#1b1915" stroke-width="4" fill="#fffaf0"/><rect x="190" y="15" width="70" height="70" rx="8" fill="#efdca8" stroke="none"/><path d="M275 30 h110 M275 55 h80 M190 110 h190 M190 135 h140" stroke="#bdb6a8" stroke-width="8"/><text x="370" y="96" font-size="30" stroke="none" fill="#d2553f">♥</text></g><g transform="translate(0 540)"><rect x="175" y="0" width="230" height="160" rx="14" stroke="#1b1915" stroke-width="4" fill="#fffaf0"/><rect x="190" y="15" width="70" height="70" rx="8" fill="#d8e8c8" stroke="none"/><path d="M275 30 h110 M275 55 h80 M190 110 h190 M190 135 h140" stroke="#bdb6a8" stroke-width="8"/><text x="370" y="96" font-size="30" stroke="none" fill="#d2553f">♥</text></g><g transform="translate(0 720)"><rect x="175" y="0" width="230" height="160" rx="14" stroke="#1b1915" stroke-width="4" fill="#fffaf0"/><rect x="190" y="15" width="70" height="70" rx="8" fill="#f2c9bd" stroke="none"/><path d="M275 30 h110 M275 55 h80 M190 110 h190 M190 135 h140" stroke="#bdb6a8" stroke-width="8"/><text x="370" y="96" font-size="30" stroke="none" fill="#d2553f">♥</text></g><g transform="translate(0 900)"><rect x="175" y="0" width="230" height="160" rx="14" stroke="#1b1915" stroke-width="4" fill="#fffaf0"/><rect x="190" y="15" width="70" height="70" rx="8" fill="#cfe0f0" stroke="none"/><path d="M275 30 h110 M275 55 h80 M190 110 h190 M190 135 h140" stroke="#bdb6a8" stroke-width="8"/><text x="370" y="96" font-size="30" stroke="none" fill="#d2553f">♥</text></g><g transform="translate(0 1080)"><rect x="175" y="0" width="230" height="160" rx="14" stroke="#1b1915" stroke-width="4" fill="#fffaf0"/><rect x="190" y="15" width="70" height="70" rx="8" fill="#efdca8" stroke="none"/><path d="M275 30 h110 M275 55 h80 M190 110 h190 M190 135 h140" stroke="#bdb6a8" stroke-width="8"/><text x="370" y="96" font-size="30" stroke="none" fill="#d2553f">♥</text></g><g transform="translate(0 1260)"><rect x="175" y="0" width="230" height="160" rx="14" stroke="#1b1915" stroke-width="4" fill="#fffaf0"/><rect x="190" y="15" width="70" height="70" rx="8" fill="#d8e8c8" stroke="none"/><path d="M275 30 h110 M275 55 h80 M190 110 h190 M190 135 h140" stroke="#bdb6a8" stroke-width="8"/><text x="370" y="96" font-size="30" stroke="none" fill="#d2553f">♥</text></g><g transform="translate(0 1440)"><rect x="175" y="0" width="230" height="160" rx="14" stroke="#1b1915" stroke-width="4" fill="#fffaf0"/><rect x="190" y="15" width="70" height="70" rx="8" fill="#f2c9bd" stroke="none"/><path d="M275 30 h110 M275 55 h80 M190 110 h190 M190 135 h140" stroke="#bdb6a8" stroke-width="8"/><text x="370" y="96" font-size="30" stroke="none" fill="#d2553f">♥</text></g><g transform="translate(0 1620)"><rect x="175" y="0" width="230" height="160" rx="14" stroke="#1b1915" stroke-width="4" fill="#fffaf0"/><rect x="190" y="15" width="70" height="70" rx="8" fill="#cfe0f0" stroke="none"/><path d="M275 30 h110 M275 55 h80 M190 110 h190 M190 135 h140" stroke="#bdb6a8" stroke-width="8"/><text x="370" y="96" font-size="30" stroke="none" fill="#d2553f">♥</text></g></g></g></g>
+      <path d="M130 1097 C 400 1090, 700 1100, 1000 1088" stroke="#1b1915" stroke-width="7" data-cue="p3.4" data-d="0.35" data-anim="draw" data-sfx="pen"/>
+    </svg>
+    <div class="w mk" style="left:130px; top:135px; font-size:100px;" data-cue="p1.0" data-until="p1.8" data-anim="write">TU SCROLLES</div>
+    <div class="w cv" style="left:470px; top:255px; font-size:60px; color:var(--gold-d);" data-cue="p1.2" data-until="p1.9" data-anim="write" data-tilt="-3">combien par jour ?</div>
+    <div class="w mk" style="left:490px; top:405px; font-size:78px; color:var(--red);" data-cue="p1.10" data-until="p1.12" data-anim="write">2 h ?</div>
+    <div class="w mk" style="left:790px; top:405px; font-size:78px; color:var(--red);" data-cue="p1.13" data-until="p1$" data-anim="write">3 h ?!</div>
+    <div class="w" style="left:250px; top:600px; font-size:110px" data-cue="p2.9" data-anim="pop" data-sfx="pop">🎬</div>
+    <div class="w mk" style="left:205px; top:760px; font-size:44px; color:var(--red)" data-cue="p2.9+0.2" data-anim="pop" data-sfx="none">● REC</div>
+    <div class="w mk" style="left:490px; top:545px; font-size:90px; color:var(--gold-d);" data-cue="p2.6" data-until="p2.7+0.2" data-anim="write">30 min</div>
+    <div class="w cv" style="left:490px; top:665px; font-size:58px;" data-cue="p2.8" data-until="p2$" data-anim="write">→ pour créer ✏️</div>
+    <div class="w cv" style="left:500px; top:760px; font-size:52px;" data-cue="p4.0" data-until="p4.2" data-anim="write">📚 apprendre</div>
+    <div class="w cv" style="left:500px; top:830px; font-size:52px;" data-cue="p4.3" data-until="p4.7" data-anim="write">🎬 1 vidéo / jour</div>
+    <div class="w cv" style="left:500px; top:900px; font-size:52px;" data-cue="p4.8" data-until="p4$" data-anim="write">📈 ce qui marche</div>
+    <div class="w cv" style="left:130px; top:1010px; font-size:70px;" data-cue="p3.0" data-until="p3.3" data-anim="write">30 min × 365 jours</div>
+    <div class="hlbar" style="left:122px; top:1185px; width:860px; height:56px" data-grow="p3.10,p3$+0.2" data-axis="x"></div>
+    <div class="w mk" style="left:130px; top:1115px; font-size:86px;" data-cue="p3.5" data-until="p3$" data-anim="write">= + DE 180 H / AN</div>
+    <div class="w mk" style="left:130px; top:1280px; font-size:64px;" data-cue="p5.0" data-until="p5.4" data-anim="write">LE TEMPS, TU L'AS DÉJÀ.</div>
+    <div class="w cv" style="left:300px; top:1370px; font-size:60px; color:var(--red);" data-cue="p5.5" data-until="p5$" data-anim="write" data-tilt="-2">la question : ce que tu en fais.</div>
+  </section>
+
+  <!-- CTA: the post-it -->
+  <section class="scene" data-from="p6">
+    <div class="sticky" data-cue="p6.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:68px" data-cue="p6.3" data-until="p6.7" data-anim="write" data-sfx="none">Tu veux te lancer</div>
+      <div data-center class="w cv ctr" style="top:150px; font-size:68px" data-cue="p6.7" data-until="p6.9" data-anim="write">dans l'affiliation ?</div>
+      <div data-center class="w mk ctr" style="top:250px; font-size:110px" data-cue="p6.9" data-until="p6.10" data-anim="write">écris-moi <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:410px; font-size:72px" data-cue="p6.11" data-until="p6.13" data-anim="write" data-sfx="none">en DM 📩</div>
+      <div data-center class="w cv ctr" style="top:520px; font-size:60px; color:#6e5018" data-cue="p6.13" data-until="p6$" data-anim="write">et je te dis par où commencer.</div>
+    </div>
+    <div class="center" style="top:1380px"><span class="tiny" data-cue="p6.0" style="font-size:28px; color:#8d8577">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
