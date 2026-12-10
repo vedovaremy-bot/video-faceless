@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le test affiliation</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .nm { left: 250px; font-size: 66px; } .nt { left: 254px; font-size: 46px; color: var(--gold-d); }
+  .md { position: absolute; left: 930px; font-size: 84px; }
+</style>
+<script src="../scripts/v43_test.js"></script>
+<script src="../shared/engine.js"></script>
+<script>
+window.onFrame = (t, { cue }) => {
+  const n = ['p2$', 'p3$', 'p4$', 'p5$'].filter(c => t >= cue(c) + 0.1).length;
+  const el = document.getElementById('score'); el.textContent = n + ' / 4';
+  const k = ['p2$', 'p3$', 'p4$', 'p5$'].map(c => t - cue(c) - 0.1).filter(d => d >= 0 && d < 0.3)[0];
+  el.style.transform = k !== undefined ? `scale(${1.25 - k})` : 'none';
+};
+</script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <div class="margin"></div>
+
+  <section class="scene" data-to="p7">
+    <svg id="draw" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g data-cue="-0.5" data-anim="none" stroke="#1b1915" stroke-width="5"><rect x="830" y="460" width="64" height="64" rx="6"/><rect x="935" y="460" width="64" height="64" rx="6"/><path d="M130 600 C 400 595, 700 605, 1010 598" stroke="rgba(27,25,21,.22)" stroke-width="4" stroke-dasharray="14 14"/><rect x="830" y="640" width="64" height="64" rx="6"/><rect x="935" y="640" width="64" height="64" rx="6"/><path d="M130 780 C 400 775, 700 785, 1010 778" stroke="rgba(27,25,21,.22)" stroke-width="4" stroke-dasharray="14 14"/><rect x="830" y="820" width="64" height="64" rx="6"/><rect x="935" y="820" width="64" height="64" rx="6"/><path d="M130 960 C 400 955, 700 965, 1010 958" stroke="rgba(27,25,21,.22)" stroke-width="4" stroke-dasharray="14 14"/><rect x="830" y="1000" width="64" height="64" rx="6"/><rect x="935" y="1000" width="64" height="64" rx="6"/><path d="M130 1140 C 400 1135, 700 1145, 1010 1138" stroke="rgba(27,25,21,.22)" stroke-width="4" stroke-dasharray="14 14"/><text x="862" y="425" font-family="Caveat" font-weight="700" font-size="34" fill="#9b7420" stroke="none" text-anchor="middle">oui</text><text x="967" y="425" font-family="Caveat" font-weight="700" font-size="34" fill="#9b7420" stroke="none" text-anchor="middle">non</text></g>
+<path d="M838 490 L858 514 L902 450" stroke="#9b7420" stroke-width="11" data-cue="p2$-0.05" data-d="0.3" data-anim="draw" data-sfx="check"/>
+<path d="M838 670 L858 694 L902 630" stroke="#9b7420" stroke-width="11" data-cue="p3$-0.05" data-d="0.3" data-anim="draw" data-sfx="check"/>
+<path d="M838 850 L858 874 L902 810" stroke="#9b7420" stroke-width="11" data-cue="p4$-0.05" data-d="0.3" data-anim="draw" data-sfx="check"/>
+<path d="M838 1030 L858 1054 L902 990" stroke="#9b7420" stroke-width="11" data-cue="p5$-0.05" data-d="0.3" data-anim="draw" data-sfx="check"/>
+    </svg>
+    <div class="w mk" style="left:130px; top:125px; font-size:80px;" data-cue="p1.0" data-until="p1.3" data-anim="write">ES-TU FAIT POUR</div>
+    <div class="w mk" style="left:130px; top:220px; font-size:80px; color:var(--red);" data-cue="p1.3" data-until="p1.5" data-anim="write">L'AFFILIATION ?</div>
+    <div class="w cv" style="left:380px; top:320px; font-size:50px; color:var(--gold-d);" data-cue="p1.5" data-until="p1$" data-anim="write" data-tilt="-2">fais le test, compte tes oui ✍️</div>
+    <div class="w mk" style="left:130px; top:440px; font-size:60px;" data-cue="p2.0" data-until="p2.1" data-anim="write">1.</div>
+    <div class="w cv" style="left:195px; top:448px; font-size:46px;" data-cue="p2.2" data-until="p2.7" data-anim="write">tu aimes conseiller tes proches</div>
+    <div class="w cv" style="left:195px; top:506px; font-size:46px;" data-cue="p2.7" data-until="p2$" data-anim="write" data-sfx="none">sur ce qu'ils achètent ?</div>
+    <div class="w mk" style="left:760px; top:470px; font-size:40px; color:var(--gold-d)" data-cue="p2$+0.1" data-anim="pop" data-sfx="none">+1</div>
+    <div class="w mk" style="left:130px; top:620px; font-size:60px;" data-cue="p3.0" data-until="p3.1" data-anim="write">2.</div>
+    <div class="w cv" style="left:195px; top:628px; font-size:46px;" data-cue="p3.2" data-until="p3.9" data-anim="write">tu peux créer un peu de contenu</div>
+    <div class="w cv" style="left:195px; top:686px; font-size:46px;" data-cue="p3.9" data-until="p3$" data-anim="write" data-sfx="none">chaque semaine ?</div>
+    <div class="w mk" style="left:760px; top:650px; font-size:40px; color:var(--gold-d)" data-cue="p3$+0.1" data-anim="pop" data-sfx="none">+1</div>
+    <div class="w mk" style="left:130px; top:800px; font-size:60px;" data-cue="p4.0" data-until="p4.1" data-anim="write">3.</div>
+    <div class="w cv" style="left:195px; top:808px; font-size:46px;" data-cue="p4.2" data-until="p4.7" data-anim="write">tu acceptes que ça prenne</div>
+    <div class="w cv" style="left:195px; top:866px; font-size:46px;" data-cue="p4.7" data-until="p4$" data-anim="write" data-sfx="none">du temps au début ?</div>
+    <div class="w mk" style="left:760px; top:830px; font-size:40px; color:var(--gold-d)" data-cue="p4$+0.1" data-anim="pop" data-sfx="none">+1</div>
+    <div class="w mk" style="left:130px; top:980px; font-size:60px;" data-cue="p5.0" data-until="p5.1" data-anim="write">4.</div>
+    <div class="w cv" style="left:195px; top:988px; font-size:46px;" data-cue="p5.2" data-until="p5.5" data-anim="write">tu préfères recommander,</div>
+    <div class="w cv" style="left:195px; top:1046px; font-size:46px;" data-cue="p5.5" data-until="p5$" data-anim="write" data-sfx="none">plutôt que vendre à tout prix ?</div>
+    <div class="w mk" style="left:760px; top:1010px; font-size:40px; color:var(--gold-d)" data-cue="p5$+0.1" data-anim="pop" data-sfx="none">+1</div>
+    <div class="w mk" style="left:130px; top:1170px; font-size:66px">SCORE :</div>
+    <div class="w mk" id="score" style="left:420px; top:1150px; font-size:96px; color:var(--gold-d)">0 / 4</div>
+    <div class="w mk" style="left:130px; top:1290px; font-size:62px;" data-cue="p6.0" data-until="p6.9" data-anim="write">3 ou 4 oui = ✅ bon profil</div>
+    <div class="hlbar" style="left:122px; top:1350px; width:880px; height:44px" data-grow="p6.7,p6.9+0.2" data-axis="x"></div>
+    <div class="w cv" style="left:180px; top:1390px; font-size:56px; color:var(--red);" data-cue="p6.10" data-until="p6$" data-anim="write" data-tilt="-2">→ dis-moi ton score en commentaire 👇</div>
+  </section>
+
+  <!-- CTA: the post-it -->
+  <section class="scene" data-from="p7">
+    <div class="sticky" data-cue="p7.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:68px" data-cue="p7.3" data-until="p7.7" data-anim="write" data-sfx="none">Tu veux te lancer</div>
+      <div data-center class="w cv ctr" style="top:150px; font-size:68px" data-cue="p7.7" data-until="p7.9" data-anim="write">dans l'affiliation ?</div>
+      <div data-center class="w mk ctr" style="top:250px; font-size:110px" data-cue="p7.9" data-until="p7.10" data-anim="write">écris-moi <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:410px; font-size:72px" data-cue="p7.11" data-until="p7.13" data-anim="write" data-sfx="none">en DM 📩</div>
+      <div data-center class="w cv ctr" style="top:520px; font-size:60px; color:#6e5018" data-cue="p7.13" data-until="p6$" data-anim="write">et je te dis par où commencer.</div>
+    </div>
+    <div class="center" style="top:1380px"><span class="tiny" data-cue="p7.0" style="font-size:28px; color:#8d8577">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
