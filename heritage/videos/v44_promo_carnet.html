@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Héritage (carnet)</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .nm { left: 250px; font-size: 66px; } .nt { left: 254px; font-size: 46px; color: var(--gold-d); }
+  .md { position: absolute; left: 930px; font-size: 84px; }
+  .logo { position: absolute; left: 120px; top: 125px; width: 120px; height: 132px; }
+</style>
+<script src="../scripts/v44_promo_carnet.js"></script>
+<script src="../shared/engine.js"></script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <div class="margin"></div>
+
+  <!-- HOOK: lost among a thousand tips -->
+  <section class="scene" data-to="p2">
+    <svg id="draw" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#1b1915" stroke-width="16" data-cue="-0.5" data-anim="none">
+        <circle cx="300" cy="700" r="44" fill="#1b1915" stroke="none"/>
+        <path d="M300 744 V890 M300 890 L266 1010 M300 890 L334 1010 M300 790 L246 748 L272 690 M300 790 L360 832"/></g>
+      <text x="360" y="640" font-family="Marker" font-size="96" fill="#d2553f" stroke="none" data-cue="-0.5" data-anim="none">?</text>
+      <path d="M560 860 c 70 -110, 240 -50, 180 40 s -240 60, -130 -90 s 260 -20, 200 100 s -280 -10, -170 -120 s 210 70, 140 130 s -190 -50, -70 -110 l 50 -25 m -180 170 c 100 -50, 190 -10, 240 40"
+        stroke="#1b1915" stroke-width="7" opacity=".8" data-cue="-0.5" data-anim="none"/>
+    </svg>
+    <div class="w cv" style="left:130px; top:150px; font-size:54px; color:var(--gold-d);" data-cue="p1.0" data-until="p1.5" data-anim="write" data-tilt="-2">tu veux te lancer dans l'affiliation…</div>
+    <div class="w mk" style="left:130px; top:235px; font-size:96px;" data-cue="p1.7" data-until="p1.11" data-anim="write">TU NE SAIS PAS</div>
+    <div class="hlbar" style="left:122px; top:400px; width:860px; height:56px" data-grow="p1.13,p1$+0.3" data-axis="x"></div>
+    <div class="w mk" style="left:130px; top:350px; font-size:76px; color:var(--red);" data-cue="p1.11" data-until="p1$" data-anim="write">PAR OÙ COMMENCER ?</div>
+    <div class="w cv" style="left:500px; top:1060px; font-size:48px;" data-cue="-0.5" data-until="-0.4" data-anim="write" data-tilt="-4">TikTok ? dropshipping ? crypto ?</div>
+  </section>
+
+  <!-- THE PROGRAMME PAGE -->
+  <section class="scene" data-from="p2" data-to="p7">
+    <svg id="draw" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="130" y="478" width="56" height="56" rx="6" stroke="#1b1915" stroke-width="5" data-cue="p3.2" data-d="0.25" data-anim="draw" data-sfx="none"/>
+      <path d="M137 504 L156 526 L196 466" stroke="#9b7420" stroke-width="10" data-cue="p3.9-0.1" data-d="0.3" data-anim="draw" data-sfx="check"/>
+      <rect x="130" y="608" width="56" height="56" rx="6" stroke="#1b1915" stroke-width="5" data-cue="p3.11" data-d="0.25" data-anim="draw" data-sfx="none"/>
+      <path d="M137 634 L156 656 L196 596" stroke="#9b7420" stroke-width="10" data-cue="p3$-0.1" data-d="0.3" data-anim="draw" data-sfx="check"/>
+      <rect x="130" y="738" width="56" height="56" rx="6" stroke="#1b1915" stroke-width="5" data-cue="p4.3" data-d="0.25" data-anim="draw" data-sfx="none"/>
+      <path d="M137 764 L156 786 L196 726" stroke="#9b7420" stroke-width="10" data-cue="p4.7-0.1" data-d="0.3" data-anim="draw" data-sfx="check"/>
+      <rect x="130" y="868" width="56" height="56" rx="6" stroke="#1b1915" stroke-width="5" data-cue="p4.9" data-d="0.25" data-anim="draw" data-sfx="none"/>
+      <path d="M137 894 L156 916 L196 856" stroke="#9b7420" stroke-width="10" data-cue="p4$-0.1" data-d="0.3" data-anim="draw" data-sfx="check"/>
+    </svg>
+    <svg class="logo" viewBox="0 0 200 220" data-cue="p2.3-0.1" data-anim="pop" data-sfx="ding"><use href="#logo"/></svg>
+    <div class="hlbar" style="left:262px; top:205px; width:600px; height:50px" data-grow="p2.3+0.2,p2.3+0.6" data-axis="x"></div>
+    <div class="w mk" style="left:265px; top:130px; font-size:108px;" data-cue="p2.3" data-until="p2.3+0.45" data-anim="write">HÉRITAGE</div>
+    <div class="w cv" style="left:270px; top:280px; font-size:54px; color:var(--gold-d);" data-cue="p2.5" data-until="p2$" data-anim="write" data-tilt="-2">la formation que je recommande</div>
+    <div class="w mk" style="left:130px; top:370px; font-size:62px;" data-cue="p3.0" data-until="p3.0+0.35" data-anim="write">DEDANS :</div>
+    <div class="w cv" style="left:215px; top:468px; font-size:62px;" data-cue="p3.2" data-until="p3.4" data-anim="write">🎬 modules vidéo</div>
+    <div class="w cv" style="left:222px; top:532px; font-size:44px; color:var(--gold-d);" data-cue="p3.5" data-until="p3.9" data-anim="write" data-sfx="none">à ton rythme</div>
+    <div class="w cv" style="left:215px; top:598px; font-size:62px;" data-cue="p3.11" data-until="p3.12+0.3" data-anim="write">🧰 des outils</div>
+    <div class="w cv" style="left:222px; top:662px; font-size:44px; color:var(--gold-d);" data-cue="p3.13" data-until="p3$" data-anim="write" data-sfx="none">pour passer à l'action</div>
+    <div class="w cv" style="left:215px; top:728px; font-size:62px;" data-cue="p4.3" data-until="p4.5+0.2" data-anim="write">🎙️ coachings collectifs*</div>
+    <div class="w cv" style="left:222px; top:792px; font-size:44px; color:var(--gold-d);" data-cue="p4.6" data-until="p4.7+0.2" data-anim="write" data-sfx="none">chaque semaine</div>
+    <div class="w cv" style="left:215px; top:858px; font-size:62px;" data-cue="p4.9" data-until="p4.11+0.2" data-anim="write">👥 un groupe privé*</div>
+    <div class="w cv" style="left:222px; top:922px; font-size:44px; color:var(--gold-d);" data-cue="p4.12" data-until="p4$" data-anim="write" data-sfx="none">pour ne pas avancer seul</div>
+    <div class="w cv" style="left:700px; top:990px; font-size:44px; color:var(--red);" data-cue="p4.0" data-until="p4.2" data-anim="write">* selon l'offre</div>
+    <div class="w mk" style="left:130px; top:1040px; font-size:72px;" data-cue="p5.2" data-until="p5.4" data-anim="write">2 OFFRES</div>
+    <div class="w cv" style="left:140px; top:1125px; font-size:44px; color:var(--gold-d);" data-cue="p5.5" data-until="p5$" data-anim="write">selon l'accompagnement que tu veux</div>
+    <div class="w cv" style="left:130px; top:1200px; font-size:54px;" data-cue="p6.0" data-until="p6.8" data-anim="write">elle ne fera pas le travail à ta place.</div>
+    <div class="w cv" style="left:150px; top:1275px; font-size:62px; color:var(--red);" data-cue="p6.9" data-until="p6.13" data-anim="write" data-tilt="-1">→ mais tu sauras quoi faire,</div>
+    <div class="hlbar" style="left:312px; top:1400px; width:500px; height:44px" data-grow="p6.14,p6$+0.2" data-axis="x"></div>
+    <div class="w mk" style="left:320px; top:1350px; font-size:72px;" data-cue="p6.14" data-until="p6$" data-anim="write">étape par étape.</div>
+  </section>
+
+  <section class="scene" data-from="p7">
+    <div class="sticky" style="top:400px; height:820px" data-cue="p7.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:66px" data-cue="p7.0" data-until="p7.5" data-anim="write" data-sfx="none">Tu veux voir le programme ?</div>
+      <div data-center class="w mk ctr" style="top:180px; font-size:120px" data-cue="p7.6" data-until="p7.9" data-anim="write">écris <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:350px; font-size:66px" data-cue="p7.10" data-until="p7.12" data-anim="write" data-sfx="none">💬 en commentaire</div>
+      <div data-center class="w cv ctr" style="top:440px; font-size:66px" data-cue="p7.12" data-until="p7.14+0.2" data-anim="write">ou 📩 en DM</div>
+      <div data-center class="w cv ctr" style="top:580px; font-size:64px; color:#6e5018" data-cue="p7.15" data-until="p7$" data-anim="write">et je t'envoie le lien.</div>
+    </div>
+    <div class="center" style="top:1300px"><span class="tiny" data-cue="p7.0" style="font-size:26px; color:#8d8577">Lien affilié : je peux toucher une commission, sans surcoût pour toi · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
