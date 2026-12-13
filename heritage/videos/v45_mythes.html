@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>3 mythes</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .nm { left: 250px; font-size: 66px; } .nt { left: 254px; font-size: 46px; color: var(--gold-d); }
+  .md { position: absolute; left: 930px; font-size: 84px; }
+  .pn { position: absolute; left: 120px; width: 430px; height: 320px; box-shadow: 0 22px 30px -18px rgba(80,60,20,.45), 0 3px 8px rgba(80,60,20,.12); }
+  .pn .tp { position: absolute; left: 140px; top: -20px; width: 140px; height: 40px; background: rgba(255,255,255,.55); transform: rotate(-3deg); }
+  .stamp { position: absolute; left: 330px; font-family: "Marker"; font-size: 70px; color: var(--red); border: 8px solid var(--red); border-radius: 18px; padding: 0 22px; line-height: 1.15; opacity: .92; mix-blend-mode: multiply; }
+</style>
+<script src="../scripts/v45_mythes.js"></script>
+<script src="../shared/engine.js"></script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <div class="margin"></div>
+
+  <section class="scene" data-to="p5">
+    <div class="w mk" style="left:130px; top:130px; font-size:104px;" data-cue="p1.0" data-until="p1.1+0.3" data-anim="write">3 MYTHES</div>
+    <div class="w cv" style="left:140px; top:255px; font-size:56px; color:var(--gold-d);" data-cue="p1.4" data-until="p1$" data-anim="write" data-tilt="-3">que tout le monde croit…</div>
+    <div class="pn" style="top:400px; background:linear-gradient(170deg,#f8dc8c,#efc964)" data-cue="-0.5" data-anim="none" data-tilt="-3"><div class="tp"></div><div class="w mk" style="left:30px; top:22px; font-size:34px; color:rgba(27,25,21,.55)">MYTHE n°1</div><div class="w cv" style="left:30px; top:80px; font-size:58px;" data-cue="p2.3" data-until="p2.5" data-anim="write">il faut des</div><div class="w cv" style="left:30px; top:146px; font-size:58px;" data-cue="p2.5" data-until="p2.7+0.3" data-anim="write">milliers d'abonnés</div></div>
+    <div class="stamp" style="top:622px" data-cue="p2.8" data-anim="slam" data-tilt="-12" data-flash>FAUX</div>
+    <div class="w cv" style="left:600px; top:460px; font-size:50px;" data-cue="p2.9" data-until="p2.11" data-anim="write">une petite audience</div>
+    <div class="w cv" style="left:600px; top:522px; font-size:50px;" data-cue="p2.12" data-until="p2.15" data-anim="write" data-sfx="none">qui te fait confiance</div>
+    <div class="w cv" style="left:600px; top:584px; font-size:50px; color:var(--gold-d);" data-cue="p2.16" data-until="p2$" data-anim="write" data-sfx="none">compte plus ✓</div>
+    <div class="pn" style="top:790px; background:linear-gradient(170deg,#f7c7b8,#efab98)" data-cue="-0.5" data-anim="none" data-tilt="2"><div class="tp"></div><div class="w mk" style="left:30px; top:22px; font-size:34px; color:rgba(27,25,21,.55)">MYTHE n°2</div><div class="w cv" style="left:30px; top:80px; font-size:58px;" data-cue="p3.3" data-until="p3.5" data-anim="write">c'est de l'argent</div><div class="w cv" style="left:30px; top:146px; font-size:58px;" data-cue="p3.6" data-until="p3.6+0.3" data-anim="write">facile</div></div>
+    <div class="stamp" style="top:1012px" data-cue="p3.7" data-anim="slam" data-tilt="-12" data-flash>FAUX</div>
+    <div class="w cv" style="left:600px; top:850px; font-size:50px;" data-cue="p3.8" data-until="p3.11" data-anim="write">du travail</div>
+    <div class="w cv" style="left:600px; top:912px; font-size:50px; color:var(--gold-d);" data-cue="p3.12" data-until="p3$" data-anim="write" data-sfx="none">+ de la régularité ✓</div>
+    <div class="pn" style="top:1180px; background:linear-gradient(170deg,#cfe3f2,#b2d0e8)" data-cue="-0.5" data-anim="none" data-tilt="-2"><div class="tp"></div><div class="w mk" style="left:30px; top:22px; font-size:34px; color:rgba(27,25,21,.55)">MYTHE n°3</div><div class="w cv" style="left:30px; top:80px; font-size:58px;" data-cue="p4.3" data-until="p4.5" data-anim="write">il faut être</div><div class="w cv" style="left:30px; top:146px; font-size:58px;" data-cue="p4.6" data-until="p4.7+0.3" data-anim="write">un expert</div></div>
+    <div class="stamp" style="top:1402px" data-cue="p4.8" data-anim="slam" data-tilt="-12" data-flash>FAUX</div>
+    <div class="w cv" style="left:600px; top:1240px; font-size:50px;" data-cue="p4.9" data-until="p4.12" data-anim="write">partage ce que</div>
+    <div class="w cv" style="left:600px; top:1302px; font-size:50px;" data-cue="p4.13" data-until="p4.15" data-anim="write" data-sfx="none">tu apprends,</div>
+    <div class="w cv" style="left:600px; top:1364px; font-size:50px; color:var(--gold-d);" data-cue="p4.16" data-until="p4$" data-anim="write" data-sfx="none">au fur et à mesure ✓</div>
+  </section>
+
+  <!-- CTA: the post-it -->
+  <section class="scene" data-from="p5">
+    <div class="sticky" data-cue="p5.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:68px" data-cue="p5.3" data-until="p5.7" data-anim="write" data-sfx="none">Tu veux te lancer</div>
+      <div data-center class="w cv ctr" style="top:150px; font-size:68px" data-cue="p5.7" data-until="p5.9" data-anim="write">dans l'affiliation ?</div>
+      <div data-center class="w mk ctr" style="top:250px; font-size:110px" data-cue="p5.9" data-until="p5.10" data-anim="write">écris-moi <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:410px; font-size:72px" data-cue="p5.11" data-until="p5.13" data-anim="write" data-sfx="none">en DM 📩</div>
+      <div data-center class="w cv ctr" style="top:520px; font-size:60px; color:#6e5018" data-cue="p5.13" data-until="p5$" data-anim="write">et je te dis par où commencer.</div>
+    </div>
+    <div class="center" style="top:1380px"><span class="tiny" data-cue="p5.0" style="font-size:28px; color:#8d8577">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
