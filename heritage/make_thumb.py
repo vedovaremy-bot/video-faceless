@@ -57,6 +57,8 @@ THUMBS = {
  "v44_promo_carnet": dict(tpl="E", type="promo",  l1="Tu ne sais pas", big="PAR OÙ", acc="commencer ?", vis="promo"),
  "v45_mythes":       dict(tpl="B", type="buzz",   l1="3 mythes", big="QUE TU", acc="crois encore…", vis="faux"),
  "v46_carte":        dict(tpl="F", type="valeur", l1="Vérifie ça", big="AVANT", acc="de promouvoir", vis="check"),
+ "v48_bio":          dict(tpl="C", type="valeur", l1="Ta bio en", big="3 LIGNES", acc="qui font rester",
+                          rows=[("Pour qui tu parles", "✓"), ("Ce qu'on trouve", "✓"), ("Citations, 5 liens…", "✗")]),
  "v47_sousestime":   dict(tpl="C", type="buzz",   l1="Le business", big="SOUS-ESTIMÉ", acc="que personne ne voit", vis="qmark",
                           rows=[("Stock", "Aucun"), ("Produit à créer", "Aucun"), ("Son nom", "???")]),
 }
@@ -108,7 +110,7 @@ svg.vis { height:520px; }
 .giant { font-size:520px; line-height:1; color:#d2553f; position:relative; margin-top:40px; }
 .giant::before { content:""; position:absolute; left:-30px; right:-30px; top:50%; height:34%; background:#d9a93a; opacity:.5; border-radius:20px 50px 24px 60px; z-index:-1; }
 .band { margin-top:30px; width:1180px; transform:rotate(-3deg); background:linear-gradient(180deg,#1f1c17,#0f0d0a); padding:50px 0 60px; display:flex; flex-direction:column; align-items:center;
-  box-shadow:0 -14px 0 #f6f1e6, 0 -24px 0 #d2553f, 0 14px 0 #f6f1e6, 0 24px 0 #d2553f, 0 40px 50px -20px rgba(0,0,0,.45); border-top:6px solid #d9a93a; border-bottom:6px solid #d9a93a; }
+  box-shadow:0 30px 50px -20px rgba(0,0,0,.45); border-top:6px solid #d9a93a; border-bottom:6px solid #d9a93a; }
 .rings { position:absolute; left:150px; right:60px; top:250px; display:flex; justify-content:space-between; }
 .rings i { width:34px; height:80px; border:9px solid #6d675b; border-radius:20px; background:#e9e2d2; }
 [data-max] { white-space:nowrap; }
@@ -134,7 +136,7 @@ def tpl_B(spec, tag, bg):  # B · Post-it géant
  <div class="gst">FAUX</div></div></div>'''
 
 def tpl_C(spec, tag, bg):  # C · Carte (comme ton modèle)
-    rows = "".join(f'<div class="crow"><span class="cvl">{a}</span><b class="pl{" r" if b=="???" else ""}">{b}</b></div>' for a, b in spec.get("rows", []))
+    rows = "".join(f'<div class="crow"><span class="cvl">{a}</span><b class="pl{" r" if b in ("???", "✗") else ""}">{b}</b></div>' for a, b in spec.get("rows", []))
     return f'''<div class="gcard">
  <div class="mk" data-max="780" style="font-size:112px; color:#b39a68">{spec["l1"]}</div>
  <div class="mk" data-max="830" style="font-size:150px">{spec["big"]}<span style="color:#d9a93a">.</span></div>

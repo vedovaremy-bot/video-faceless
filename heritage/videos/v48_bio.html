@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bio en 3 lignes</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family: "Marker"; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(../fonts/Caveat-Bold.ttf); }
+  :root { --paper: #f6f1e6; --pen: #1b1915; --gold: #d9a93a; --gold-d: #9b7420; --red: #d2553f; }
+  html, body { background: var(--paper); }
+  canvas#silk, canvas#dust, .vignette { display: none; }
+  #cam { background:
+      radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0 / 48px 48px,
+      radial-gradient(90% 60% at 50% 40%, transparent 60%, rgba(150,120,60,.12)), var(--paper); }
+  #flash { background: #fff !important; }
+  .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: rgba(210,85,63,.35); }
+  .w { position: absolute; white-space: nowrap; color: var(--pen); }
+  .mk { font-family: "Marker"; line-height: 1.1; }
+  .cv { font-family: "Caveat"; font-weight: 700; line-height: 1.05; }
+  .hlbar { position: absolute; background: var(--gold); opacity: .75; border-radius: 8px 22px 10px 26px; transform-origin: left center; }
+  #draw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #draw [data-cue] { transform-box: fill-box; transform-origin: center; }
+  .sticky { position: absolute; left: 130px; width: 820px; top: 470px; height: 700px;
+    background: linear-gradient(170deg, #f8dc8c, #efc964); box-shadow: 0 30px 40px -20px rgba(80,60,20,.45), 0 4px 10px rgba(80,60,20,.15); }
+  .tape { position: absolute; left: 325px; top: -26px; width: 170px; height: 52px; background: rgba(233,204,127,.6); transform: rotate(3deg);
+    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6); }
+  .ctr { left: 410px; text-align: center; }
+  .nm { left: 250px; font-size: 66px; } .nt { left: 254px; font-size: 46px; color: var(--gold-d); }
+  .md { position: absolute; left: 930px; font-size: 84px; }
+  .pn { position: absolute; left: 120px; width: 430px; height: 320px; box-shadow: 0 22px 30px -18px rgba(80,60,20,.45), 0 3px 8px rgba(80,60,20,.12); }
+  .pn .tp { position: absolute; left: 140px; top: -20px; width: 140px; height: 40px; background: rgba(255,255,255,.55); transform: rotate(-3deg); }
+  .stamp { position: absolute; left: 330px; font-family: "Marker"; font-size: 70px; color: var(--red); border: 8px solid var(--red); border-radius: 18px; padding: 0 22px; line-height: 1.15; opacity: .92; mix-blend-mode: multiply; }
+  .prof { position:absolute; left:110px; top:400px; width:860px; height:1080px; background:#fffdf8; border:6px solid #1b1915; border-radius:56px 48px 60px 44px;
+    box-shadow: 10px 14px 0 rgba(27,25,21,.12); }
+  .lb { font-family:"Marker"; font-size:34px; color:var(--red); letter-spacing:1px; }
+  .strike { position:absolute; height:9px; background:var(--red); border-radius:6px; transform-origin:left center; }
+</style>
+<script src="../scripts/v48_bio.js"></script>
+<script src="../shared/engine.js"></script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+  <section class="scene" data-to="p6">
+    <div class="margin"></div>
+    <div class="w mk" style="left:130px; top:120px; font-size:84px" data-cue="p1.0" data-until="p1.6" data-anim="write">TA BIO FAIT FUIR ?</div>
+    <div class="w cv" style="left:140px; top:250px; font-size:72px; color:var(--red)" data-cue="p1.7" data-until="p1$" data-anim="write" data-tilt="-2">corrige-la en 3 lignes ✍️</div>
+    <div class="prof"></div>
+    <svg style="position:absolute; left:0; top:0" width="1080" height="1920"><circle cx="250" cy="530" r="72" fill="#f3e3b4" stroke="#1b1915" stroke-width="6"/><circle cx="226" cy="515" r="8" fill="#1b1915"/><circle cx="274" cy="515" r="8" fill="#1b1915"/><path d="M215 552 Q250 585 285 552" stroke="#1b1915" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+    <div class="w mk" style="left:360px; top:478px; font-size:54px">@ton_compte</div>
+    <div class="w cv" style="left:362px; top:548px; font-size:40px; color:#8d8577">Publications · Abonnés · Suivi(e)s</div>
+    <div style="position:absolute; left:170px; top:640px; width:740px; height:3px; background:rgba(27,25,21,.1)"></div>
+    <div class="w lb" style="left:170px; top:690px" data-cue="p2.0" data-until="p2.6" data-anim="write" data-sfx="none">① POUR QUI TU PARLES</div>
+    <div class="w cv" style="left:170px; top:736px; font-size:60px" data-cue="p2.10" data-until="p2$" data-anim="write">🎯 Tu débutes en affiliation ?</div>
+    <div class="w lb" style="left:170px; top:840px" data-cue="p3.0" data-until="p3.8" data-anim="write" data-sfx="none">② CE QU'ON TROUVE CHEZ TOI</div>
+    <div class="w cv" style="left:170px; top:886px; font-size:60px" data-cue="p3.12" data-until="p3$" data-anim="write">💡 Des conseils simples et concrets</div>
+    <div class="w lb" style="left:170px; top:990px" data-cue="p4.0" data-until="p4.5" data-anim="write" data-sfx="none">③ UNE SEULE ACTION</div>
+    <div class="w cv" style="left:170px; top:1036px; font-size:60px" data-cue="p4.9" data-until="p4$" data-anim="write">📩 Écris-moi un mot en DM</div>
+    <div style="position:absolute; left:170px; top:1140px; width:740px; height:3px; background:rgba(27,25,21,.1)"></div>
+    <div class="w lb" style="left:170px; top:1165px" data-cue="p5.0" data-until="p5.4" data-anim="write" data-sfx="none">✗ À ENLEVER</div>
+    <div class="w cv" style="left:170px; top:1215px; font-size:52px; color:#8d8577" data-cue="p5.6" data-until="p5.7" data-anim="write" data-sfx="none">« Vis tes rêves, pas tes peurs »</div>
+    <div class="strike" style="left:162px; top:1247px; width:620px" data-grow="p5.7+0.02,p5.7+0.28" data-axis="x"></div>
+    <div class="w cv" style="left:170px; top:1290px; font-size:52px; color:#8d8577" data-cue="p5.8" data-until="p5.11" data-anim="write" data-sfx="none">🔥💯🚀✨🙏🌍💸</div>
+    <div class="strike" style="left:162px; top:1322px; width:370px" data-grow="p5.11+0.02,p5.11+0.28" data-axis="x"></div>
+    <div class="w cv" style="left:170px; top:1365px; font-size:52px; color:#8d8577" data-cue="p5.12" data-until="p5$" data-anim="write" data-sfx="none">lien1 · lien2 · lien3 · lien4 · lien5</div>
+    <div class="strike" style="left:162px; top:1397px; width:680px" data-grow="p5$+0.02,p5$+0.28" data-axis="x"></div>
+  </section>
+  <!-- CTA: the post-it -->
+  <section class="scene" data-from="p6">
+    <div class="sticky" data-cue="p6.0" data-anim="pop" data-tilt="-2" data-sfx="pop"><div class="tape"></div>
+      <div data-center class="w cv ctr" style="top:70px; font-size:68px" data-cue="p6.3" data-until="p6.7" data-anim="write" data-sfx="none">Tu veux te lancer</div>
+      <div data-center class="w cv ctr" style="top:150px; font-size:68px" data-cue="p6.7" data-until="p6.9" data-anim="write">dans l'affiliation ?</div>
+      <div data-center class="w mk ctr" style="top:250px; font-size:110px" data-cue="p6.9" data-until="p6.10" data-anim="write">écris-moi <span style="color:var(--red)">GO</span></div>
+      <div data-center class="w cv ctr" style="top:410px; font-size:72px" data-cue="p6.11" data-until="p6.13" data-anim="write" data-sfx="none">en DM 📩</div>
+      <div data-center class="w cv ctr" style="top:520px; font-size:60px; color:#6e5018" data-cue="p6.13" data-until="p6$" data-anim="write">et je te dis par où commencer.</div>
+    </div>
+    <div class="center" style="top:1380px"><span class="tiny" data-cue="p6.0" style="font-size:28px; color:#8d8577">Contenu éducatif · aucun résultat garanti</span></div>
+  </section>
+</div><div id="flash"></div></div>
+</body>
+</html>
