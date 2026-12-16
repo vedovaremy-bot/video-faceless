@@ -48,7 +48,7 @@ VISUALS = {
    f'<div class="ck"><span class="cvl">Question {i}</span><b class="yn">OUI</b><b class="yn no">NON</b></div>' for i in (1,2,3)) +
    '<div class="score">Ton score : <span>?/5</span></div></div>',
  "promo": lambda: f'''<div class="vis"><div class="sticky"><div class="tape"></div><div class="mk" style="font-size:118px">HÉRITAGE</div>
-   <div class="cv" style="font-size:66px; color:#6e5018">pour bien démarrer</div></div></div>''',
+   <div class="cv" style="font-size:70px; color:#d2553f">pour bien démarrer</div></div></div>''',
 }
 
 THUMBS = {
@@ -108,7 +108,7 @@ svg.vis { height:520px; }
 .giant { font-size:520px; line-height:1; color:#d2553f; position:relative; margin-top:40px; }
 .giant::before { content:""; position:absolute; left:-30px; right:-30px; top:50%; height:34%; background:#d9a93a; opacity:.5; border-radius:20px 50px 24px 60px; z-index:-1; }
 .band { margin-top:30px; width:1180px; transform:rotate(-3deg); background:linear-gradient(180deg,#1f1c17,#0f0d0a); padding:50px 0 60px; display:flex; flex-direction:column; align-items:center;
-  box-shadow:0 30px 50px -20px rgba(0,0,0,.45); border-top:6px solid #d9a93a; border-bottom:6px solid #d9a93a; }
+  box-shadow:0 -14px 0 #f6f1e6, 0 -24px 0 #d2553f, 0 14px 0 #f6f1e6, 0 24px 0 #d2553f, 0 40px 50px -20px rgba(0,0,0,.45); border-top:6px solid #d9a93a; border-bottom:6px solid #d9a93a; }
 .rings { position:absolute; left:150px; right:60px; top:250px; display:flex; justify-content:space-between; }
 .rings i { width:34px; height:80px; border:9px solid #6d675b; border-radius:20px; background:#e9e2d2; }
 [data-max] { white-space:nowrap; }
@@ -151,7 +151,7 @@ def tpl_D(spec, tag, bg):  # D · Affiche gros chiffre
 def tpl_E(spec, tag, bg):  # E · Bandeau noir & doré
     return f'''<div class="margin"></div><div class="zone">
 <div class="tag" style="background:{bg}">{tag}</div>
-<div class="cv" style="font-size:110px; margin-top:60px; color:#a88c55">{spec["l1"]}</div>
+<div class="cv" style="font-size:116px; margin-top:60px; color:#d2553f">{spec["l1"]}</div>
 <div class="band"><div class="mk" data-max="900" style="font-size:190px; color:#e9c46a">{spec["big"]}</div>
  <div class="cv" data-max="880" style="font-size:118px; color:#f6f1e6">{spec["acc"]}</div></div>
 {VISUALS[spec["vis"]]()}</div>'''

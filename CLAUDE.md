@@ -23,7 +23,8 @@ Le but : qualifier les prospects sur plusieurs vidéos **buzz** et **valeur**, p
 - **Chaque vidéo est livrée avec sa miniature** TikTok / Instagram : `heritage/miniatures/miniature_<video>.jpg` (1080×1920), générée par `python3 make_thumb.py <video>` (ajouter l'entrée dans `THUMBS`), envoyée juste après la vidéo et la légende.
 - Tout l'important dans la zone centrale 3:4 (y 240 → 1680) : c'est ce que montre la grille du profil.
 - 2 à 4 mots en très gros, lisibles en petit ; créer la curiosité sans donner la réponse ; ne pas répéter mot pour mot l'accroche.
-- Gabarits A à F dans `make_thumb.py` (en test : le propriétaire va choisir son préféré, puis on garde le même partout pour une grille cohérente).
+- Gabarits A à F dans `make_thumb.py`, **validés par le propriétaire** : on peut les alterner librement (choisir celui qui colle au sujet), tant que la grille garde le même air de famille (fond carnet ivoire, feutre noir, doré).
+- **Toujours une touche de rouge** sur chaque miniature (mot manuscrit rouge, liseré, tampon…).
 - Étiquette de couleur par type : Buzz rouge « 🔥 À SAVOIR », Valeur doré « 📌 À ENREGISTRER », Promotion noire « ⭐ LA FORMATION ».
 
 ## Style
