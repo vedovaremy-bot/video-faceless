@@ -57,6 +57,9 @@ THUMBS = {
  "v44_promo_carnet": dict(tpl="E", type="promo",  l1="Tu ne sais pas", big="PAR OÙ", acc="commencer ?", vis="promo"),
  "v45_mythes":       dict(tpl="B", type="buzz",   l1="3 mythes", big="QUE TU", acc="crois encore…", vis="faux"),
  "v46_carte":        dict(tpl="F", type="valeur", l1="Vérifie ça", big="AVANT", acc="de promouvoir", vis="check"),
+ "v50_pro2":         dict(tpl="G", type="valeur", tagtxt="TON PLAN AFFILIÉ", l1="3 étapes pour ton", big="premier lien.",
+                          cardlab="ÉTAPES", count="2/3", badges=[("NICHE", "✓"), ("PRODUIT", "✓"), ("ÉTAPE 3", "?")],
+                          acc="Celle que tout le monde rate"),
  "v48_bio":          dict(tpl="C", type="valeur", l1="Ta bio en", big="3 LIGNES", acc="qui font rester",
                           rows=[("Pour qui tu parles", "✓"), ("Ce qu'on trouve", "✓"), ("Citations, 5 liens…", "✗")]),
  "v47_sousestime":   dict(tpl="C", type="buzz",   l1="Le business", big="SOUS-ESTIMÉ", acc="que personne ne voit", vis="qmark",
@@ -66,6 +69,16 @@ THUMBS = {
 CSS = '''
 @font-face { font-family:"Marker"; src:url(../fonts/PermanentMarker.ttf); }
 @font-face { font-family:"Caveat"; font-weight:700; src:url(../fonts/Caveat-Bold.ttf); }
+@font-face { font-family:"Serif"; font-style:italic; src:url(../fonts/InstrumentSerif-Italic.woff2); }
+body.pro { background: radial-gradient(120% 70% at 50% 40%, #faf6ee 0%, #f4efe4 60%, #e9e0cd 100%); font-family:"Inter",sans-serif; }
+.pro .ptag { margin-top:60px; font-size:34px; font-weight:600; letter-spacing:.2em; color:#c9a24a; }
+.pro .pl1 { margin-top:26px; font-size:96px; font-weight:600; letter-spacing:-0.04em; color:#14120f; white-space:nowrap; }
+.pro .pbig { font-family:"Serif"; font-style:italic; font-size:200px; line-height:1; color:#c9a24a; white-space:nowrap; margin-top:-6px; }
+.pro .pcard { margin-top:60px; width:800px; background:#fff; border-radius:48px; padding:44px 50px; box-shadow:0 50px 90px -40px rgba(80,60,25,.4); }
+.pro .plab { font-size:24px; font-weight:600; letter-spacing:.22em; color:#8b8578; }
+.pro .pbad { width:200px; height:170px; border-radius:36px; background:linear-gradient(150deg,#f1d68e,#c9a24a 55%,#8f6c25); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#1a1407; box-shadow:0 18px 30px -12px rgba(140,105,35,.6); }
+.pro .pbad b { font-size:70px; line-height:1; } .pro .pbad i { font-style:normal; font-size:22px; font-weight:700; letter-spacing:.14em; margin-top:8px; }
+.pro .pbad.q { background:#fff; border:4px solid #d2553f; color:#d2553f; box-shadow:none; }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { width:1080px; height:1920px; overflow:hidden; position:relative; color:#1b1915;
   background: radial-gradient(circle, rgba(27,25,21,.13) 2px, transparent 2.5px) 0 0/48px 48px,
@@ -167,11 +180,20 @@ def tpl_F(spec, tag, bg):  # F · Page annotée à la main
 <svg width="300" height="190" style="margin:20px 0 0 420px"><path d="M20 20 C 60 140, 180 150, 270 120" stroke="#1b1915" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M240 95 L275 118 L238 148" stroke="#1b1915" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
 <div style="margin-left:-60px; transform:scale(.85); transform-origin:top left">{VISUALS[spec["vis"]]()}</div></div>'''
 
-TPL = {"A": tpl_A, "B": tpl_B, "C": tpl_C, "D": tpl_D, "E": tpl_E, "F": tpl_F}
+def tpl_G(spec, tag, bg):  # G · Pro (interfaces, ivoire / doré, serif italique)
+    bad = "".join(f'<div class="pbad{" q" if b=="?" else ""}"><b>{"✓" if b!="?" else "?"}</b><i>{lab}</i></div>' for lab, b in spec["badges"])
+    return f'''<div class="zone">
+<div class="ptag">{spec["tagtxt"]}</div>
+<div class="pl1" data-max="900">{spec["l1"]}</div><div class="pbig" data-max="920">{spec["big"]}</div>
+<div class="pcard"><div style="display:flex; justify-content:space-between"><span class="plab">{spec["cardlab"]}</span><span style="font-size:34px; font-weight:700; color:#c9a24a">{spec["count"]}</span></div>
+<div style="display:flex; justify-content:space-between; margin-top:30px">{bad}</div>
+<div style="margin-top:34px; font-size:38px; font-weight:600; color:#d2553f; text-align:center">{spec["acc"]}</div></div></div>'''
+
+TPL = {"G": tpl_G, "A": tpl_A, "B": tpl_B, "C": tpl_C, "D": tpl_D, "E": tpl_E, "F": tpl_F}
 
 def html(spec):
     tag, bg = TAGS[spec["type"]]
-    return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
+    return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{"pro" if spec.get("tpl")=="G" else ""}">
 {TPL[spec.get("tpl","A")](spec, tag, bg)}{FIT}</body></html>'''
 
 SHOT = r'''const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>3 étapes (pro v2)</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family:"Serif"; font-style:italic; src:url(../fonts/InstrumentSerif-Italic.woff2); }
+  :root { --ivory:#f4efe4; --night:#0e0d0b; --ink:#14120f; --mute:#8b8578; --gold:#c9a24a; --goldL:#e6c878; --red:#d2553f; --sans:"Inter", system-ui, sans-serif; }
+  html, body { background: var(--ivory); }
+  canvas#silk, canvas#dust, .vignette { display:none; }
+  #stage { font-family: var(--sans); }
+  .bg { position:absolute; inset:0; }
+  .bg.l { background: radial-gradient(120% 70% at 50% 40%, #faf6ee 0%, var(--ivory) 60%, #ebe3d2 100%); }
+  .bg.d { background: radial-gradient(120% 70% at 50% 40%, #1a1814 0%, var(--night) 65%, #070605 100%); }
+  .a { position:absolute; white-space:nowrap; }
+  .h { font-weight:600; font-size:64px; letter-spacing:-0.035em; color:var(--ink); }
+  .d .h, .h.wt { color:#f4efe4; }
+  .sf { font-family:"Serif"; font-style:italic; font-weight:400; letter-spacing:-0.01em; color:var(--gold); }
+  .num { font-weight:600; font-size:30px; letter-spacing:.2em; color:var(--gold); }
+  .card { position:absolute; left:140px; width:800px; border-radius:44px; background:#fff; padding:44px 50px;
+    box-shadow: 0 40px 80px -40px rgba(80,60,25,.35), 0 2px 6px rgba(80,60,25,.06); border:1px solid rgba(20,18,15,.05); }
+  .card.dk { background:#191815; border:1px solid rgba(255,255,255,.07); box-shadow: 0 40px 90px -30px rgba(0,0,0,.8); color:#f4efe4; }
+  .lab { font-size:22px; font-weight:600; letter-spacing:.22em; color:var(--mute); text-transform:uppercase; }
+  .ttl { font-size:48px; font-weight:700; letter-spacing:-0.03em; margin-top:10px; }
+  .sep { height:1px; background:rgba(20,18,15,.08); margin:30px 0; }
+  .dk .sep { background:rgba(255,255,255,.08); }
+  .row { display:flex; align-items:center; justify-content:space-between; height:84px; }
+  .row .k { font-size:22px; font-weight:600; letter-spacing:.2em; color:var(--mute); }
+  .ph { width:300px; height:18px; border-radius:10px; background:#eee8dc; }
+  .v { font-size:36px; font-weight:600; letter-spacing:-0.02em; }
+  .slots { display:flex; gap:26px; margin-top:24px; }
+  .slot { width:150px; height:150px; border-radius:34px; border:3px dashed #ddd4c3; position:relative; }
+  .badge { position:absolute; inset:-3px; border-radius:34px; background:linear-gradient(150deg,#f1d68e,#c9a24a 55%,#8f6c25); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:#1a1407; box-shadow:0 14px 26px -10px rgba(140,105,35,.6), inset 0 2px 0 rgba(255,255,255,.5); }
+  .badge b { font-size:54px; line-height:1; } .badge i { font-style:normal; font-size:20px; font-weight:700; letter-spacing:.15em; margin-top:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:22px; margin-top:34px; }
+  .chip { font-size:40px; font-weight:500; padding:20px 38px; border-radius:60px; border:2px solid rgba(255,255,255,.14); color:#cfc9bd; transition:none; }
+  .chip.hi { border-color:var(--gold); color:#fff; box-shadow:0 0 0 6px rgba(201,162,74,.15); }
+  .chip.off { border-color:rgba(255,255,255,.14); color:#cfc9bd; box-shadow:none; }
+  .chip.sel { background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; border-color:transparent; box-shadow:0 12px 30px -10px rgba(201,162,74,.7); }
+  .tap { position:absolute; width:120px; height:120px; border-radius:50%; border:4px solid rgba(255,255,255,.7); background:rgba(255,255,255,.12); }
+  .pill { font-size:30px; font-weight:600; padding:12px 28px; border-radius:40px; }
+  .pill.g { background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; box-shadow:0 10px 22px -8px rgba(201,162,74,.7); }
+  .pill.n { background:#f0ebe1; color:#a29b8c; }
+  .seg { position:absolute; height:64px; top:0; border-radius:18px; transform-origin:left center; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; }
+  .strk { position:absolute; height:5px; background:var(--red); transform-origin:left center; border-radius:4px; }
+  .bub { font-size:42px; font-weight:500; padding:24px 36px; border-radius:40px; }
+  .caps { top:1430px; }
+  .cap { left:0; right:0; margin:0 auto; width:fit-content; font-size:44px; font-weight:600; letter-spacing:-0.02em; text-shadow:none;
+    background:rgba(14,13,11,.88); padding:14px 30px; border-radius:22px; border:1px solid rgba(201,162,74,.25); }
+  .cap .w { margin:0 .13em; color:#f4efe4; }
+  .cap .w.on { color:var(--goldL); }
+  .rig { position:absolute; inset:0; transform-origin:50% 50%; }
+  #hud { position:absolute; left:700px; top:175px; width:250px; padding:18px 22px 20px; border-radius:26px; background:rgba(22,21,18,.92);
+    border:1px solid rgba(201,162,74,.35); box-shadow:0 20px 40px -20px rgba(0,0,0,.6); opacity:0; transform-origin:50% 50%; }
+  .hl { font-size:19px; font-weight:600; letter-spacing:.2em; color:#9c9587; } #hcnt { font-size:30px; font-weight:700; color:var(--goldL); }
+  .hs { display:flex; gap:12px; margin-top:12px; } .hs i { width:52px; height:52px; border-radius:14px; border:2px dashed rgba(255,255,255,.2); }
+  .hs i.f { border:none; background:linear-gradient(150deg,#f1d68e,#c9a24a 55%,#8f6c25); box-shadow:0 6px 12px -4px rgba(201,162,74,.6); }
+  .fb { position:absolute !important; left:0; top:0; opacity:0; transform-origin:0 0; border-radius:30px !important; }
+</style>
+<script src="../scripts/v50_pro2.js"></script>
+<script>window.build = ({ captions }) => captions(document.getElementById('caps'), ['p1','p2','p3','p4','p5','p6'], 5);</script>
+<script>
+window.onFrame = (t, H) => {
+  const { clamp, easeInOut, easeOut, cue } = H;
+  if (!window._rigs) window._rigs = [...document.querySelectorAll('.rig')].map(el => ({ el, k: el.dataset.cam.split(';').map(x => { const [c, s, a, b] = x.split(','); return [cue(c), +s, +a, +b]; }) }));
+  for (const r of window._rigs) {
+    const k = r.k; let v = k[0].slice(1);
+    for (let i = 0; i < k.length - 1; i++) if (t >= k[i][0]) { const p = easeInOut(clamp((t - k[i][0]) / Math.max(.01, k[i+1][0] - k[i][0]))); v = [0,1,2].map(j => k[i][j+1] + (k[i+1][j+1] - k[i][j+1]) * p); }
+    if (t >= k[k.length-1][0]) v = k[k.length-1].slice(1);
+    r.el.style.transform = `translate(${v[1]}px,${v[2]}px) scale(${v[0]})`;
+  }
+  // hook: giant 3 lands in the sentence
+  const b3 = document.getElementById('big3'), p3 = easeInOut(clamp((t - 0.05) / 0.5));
+  b3.style.transform = `translate(${(1 - p3) * 300}px,${(1 - p3) * 520}px) scale(${1 + (1 - p3) * 4})`;
+  // HUD: the plan card shrinks to the corner, then grows back at the end
+  const hud = document.getElementById('hud'), a = cue('p2') - 0.25, z = cue('p6') - 0.1;
+  const pi = easeInOut(clamp((t - a) / 0.6)), po = easeInOut(clamp((t - z) / 0.5));
+  hud.style.opacity = t < a ? 0 : pi * (1 - po);
+  hud.style.transform = `translate(${-280 * (1 - pi) - 280 * po}px,${760 * (1 - pi) + 700 * po}px) scale(${1 + 2.2 * (1 - pi) + 2.2 * po})`;
+  // badges fly from the card into the plan
+  const tb = [cue('p2$') - 0.15, cue('p3$') - 0.15, cue('p5.13')], fb = document.querySelectorAll('.fb'), slots = document.querySelectorAll('.hs i');
+  let n = 0;
+  tb.forEach((t0, i) => {
+    const p = clamp((t - t0) / 0.65), el = fb[i];
+    if (t < t0 || p >= 1) { el.style.opacity = 0; slots[i].classList.toggle('f', p >= 1); if (p >= 1) n++; return; }
+    const pop = easeOut(clamp(p / 0.3)), q = easeInOut(clamp((p - 0.3) / 0.7));
+    const x = 480 + (724 + i * 64 - 480) * q, y = 980 + (237 - 980) * q - Math.sin(q * Math.PI) * 160, s = (0.3 + 0.7 * pop) * (1 - 0.57 * q);
+    el.style.opacity = 1; el.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+  });
+  document.getElementById('hcnt').textContent = n + '/3';
+};
+</script>
+<script src="../shared/engine.js"></script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+
+  <!-- 1 · hook + plan vide -->
+  <section class="scene" data-to="p2">
+    <div class="bg l"></div>
+    <div class="rig" data-cam="0,1.1,0,30;0.7,1,0,0;p2,1.04,0,0">
+    <div class="a sf" id="big3" style="left:138px; top:262px; font-size:120px; transform-origin:0 0">3</div>
+    <div class="a h" style="left:214px; top:300px" data-cue="0.35" data-anim="up">étapes pour lancer ton</div>
+    <div class="a sf" style="left:136px; top:370px; font-size:112px" data-cue="0.55" data-anim="up">premier lien affilié.</div>
+    <div class="a" style="left:142px; top:520px; font-size:34px; color:var(--mute); font-weight:500" data-cue="p1.8" data-anim="up">Même si tu pars de zéro.</div>
+    <div class="card" style="top:640px" data-cue="p1.0" data-anim="up" data-d="0.7">
+      <div class="lab">Ton plan affilié</div><div class="ttl">Premier lien</div><div class="sep"></div>
+      <div class="row"><span class="k">NICHE</span><span class="ph"></span></div>
+      <div class="row"><span class="k">PRODUIT</span><span class="ph"></span></div>
+      <div class="row"><span class="k">CONTENU</span><span class="ph"></span></div>
+      <div class="sep"></div>
+      <div class="row" style="height:40px"><span class="k">ÉTAPES</span><span class="v" style="color:var(--mute)">0/3</span></div>
+      <div class="slots"><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- 2 · niche -->
+  <section class="scene d" data-from="p2" data-to="p3">
+    <div class="bg d"></div>
+    <div class="rig" data-cam="p2,1,0,0;p2.11,1.03,0,20;p2.12+0.1,1.15,20,100;p2.13+0.7,1.15,20,100;p2$,1.03,0,20">
+    <div class="a num" style="left:142px; top:300px" data-cue="p2" data-anim="up">ÉTAPE 01</div>
+    <div class="a h wt" style="left:140px; top:350px" data-cue="p2.2" data-anim="up">Choisis ta</div>
+    <div class="a sf" style="left:470px; top:318px; font-size:120px" data-cue="p2.4" data-anim="up">niche</div>
+    <div class="card dk" style="top:560px; height:640px" data-cue="p2.3" data-anim="up" data-d="0.6">
+      <div class="lab">Niche · un seul choix</div>
+      <div class="chips">
+        <span class="chip" data-class="p2.8|hi;p2.9|off">Sport</span>
+        <span class="chip" data-class="p2.9|hi;p2.10|off;p2.12|sel">Cuisine</span>
+        <span class="chip" data-class="p2.10|hi;p2.12|off">Tech</span>
+        <span class="chip">Beauté</span><span class="chip">Finance</span><span class="chip">Maison</span>
+      </div>
+      <div class="sep" style="margin-top:44px"></div>
+      <div class="lab" style="letter-spacing:.18em">Le bon test</div>
+      <div style="font-size:40px; font-weight:500; margin-top:18px; color:#e9e3d6" data-cue="p2.13" data-until="p2$" data-anim="type">Tu peux en parler tous les jours ?</div>
+    </div>
+    <div class="tap" style="left:448px; top:650px" data-cue="p2.12" data-anim="pop" data-d="0.3" data-out="p2.12+0.45" data-sfx="pop"></div>
+  </div>
+  </section>
+
+  <!-- 3 · produit -->
+  <section class="scene" data-from="p3" data-to="p5">
+    <div class="bg l"></div>
+    <div class="rig" data-cam="p3,1,0,0;p3.8,1.03,0,20;p3.9+0.1,1.1,0,70;p3.16+0.7,1.1,0,70;p3$,1.03,0,20">
+    <div class="a num" style="left:142px; top:300px" data-cue="p3" data-anim="up">ÉTAPE 02</div>
+    <div class="a h" style="left:140px; top:350px" data-cue="p3.2" data-anim="up">Trouve le bon</div>
+    <div class="a sf" style="left:582px; top:318px; font-size:120px" data-cue="p3.4" data-anim="up">produit</div>
+    <div class="card" style="top:560px" data-cue="p3.3" data-anim="up" data-d="0.6">
+      <div style="height:280px; border-radius:30px; background:linear-gradient(150deg,#f3e8cf,#e3d0a6); position:relative; overflow:hidden">
+        <svg width="700" height="280" viewBox="0 0 700 280"><g fill="none" stroke="#a8874a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M260 120 H440 V200 Q440 230 410 230 H290 Q260 230 260 200 Z"/><path d="M240 120 H460"/><path d="M440 145 H490"/><path d="M330 95 Q350 60 330 40 M370 95 Q390 60 370 40"/></g></svg>
+        <span class="pill" style="position:absolute; right:24px; top:24px; background:rgba(255,255,255,.8); font-size:24px; color:#6e5a30">CUISINE</span>
+      </div>
+      <div class="ttl" style="margin-top:30px">Ton produit</div>
+      <div style="font-size:30px; color:var(--mute); margin-top:8px"><span style="color:var(--gold)">★★★★★</span> 4,8 · 1 240 avis</div>
+      <div class="sep" style="margin:26px 0 10px"></div>
+      <div class="row"><span style="font-size:34px; font-weight:500">Programme d'affiliation</span>
+        <span style="position:relative"><span class="pill n">…</span><span class="pill g" style="position:absolute; right:0; top:-4px" data-cue="p3.9" data-anim="pop">✓ Oui</span></span></div>
+      <div class="row"><span style="font-size:34px; font-weight:500">Tu le conseillerais à un ami ?</span>
+        <span style="position:relative"><span class="pill n">…</span><span class="pill g" style="position:absolute; right:0; top:-4px" data-cue="p3.16" data-anim="pop">✓ Oui</span></span></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- relance · la 3e -->
+  <section class="scene d" data-from="p4" data-to="p5">
+    <div class="bg d"></div>
+    <div class="rig" data-cam="p4,1,0,0;p4$,1.08,0,0">
+    <div class="a h wt" data-center style="left:540px; top:640px; font-size:80px" data-cue="p4.0" data-anim="up">Et la troisième,</div>
+    <div class="a h wt" data-center style="left:540px; top:750px; font-size:80px; color:#8b8578" data-cue="p4.3" data-anim="up">c'est celle que</div>
+    <div class="a sf" data-center style="left:540px; top:830px; font-size:150px" data-cue="p4.6" data-anim="up">tout le monde</div>
+    <div class="a sf" data-center style="left:540px; top:990px; font-size:190px; color:var(--red)" data-cue="p4.9" data-anim="slam">rate.</div>
+    </div>
+  </section>
+
+  <!-- 4 · contenu -->
+  <section class="scene d" data-from="p5" data-to="p6">
+    <div class="bg d"></div>
+    <div class="rig" data-cam="p5,1,0,0;p5.8,1.03,0,20;p5.9+0.1,1.12,0,80;p5$,1.12,0,80">
+    <div class="a num" style="left:142px; top:300px" data-cue="p5" data-anim="up">ÉTAPE 03</div>
+    <div class="a h wt" style="left:140px; top:350px" data-cue="p5.0" data-anim="up">Aide d'abord,</div>
+    <div class="a sf" style="left:140px; top:430px; font-size:112px" data-cue="p5.5" data-anim="up">vends ensuite.</div>
+    <div class="card dk" style="top:640px; height:560px" data-cue="p5.1" data-anim="up" data-d="0.6">
+      <div class="lab">Ta vidéo</div>
+      <div style="font-size:40px; font-weight:600; margin-top:16px; letter-spacing:-0.02em" data-cue="p5.2" data-until="p5.7" data-anim="type">« 3 erreurs qui ratent tes crêpes »</div>
+      <div class="sep"></div>
+      <div style="position:relative; height:64px">
+        <div class="seg" style="left:0; width:150px; background:#2a2722; color:#e9e3d6" data-grow="p5.3,p5.3+0.3" data-axis="x">Conseil</div>
+        <div class="seg" style="left:162px; width:150px; background:#2a2722; color:#e9e3d6" data-grow="p5.4,p5.4+0.3" data-axis="x">Conseil</div>
+        <div class="seg" style="left:324px; width:150px; background:#2a2722; color:#e9e3d6" data-grow="p5.5,p5.5+0.3" data-axis="x">Conseil</div>
+        <div class="seg" style="left:486px; width:214px; background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a" data-cue="p5.9" data-anim="pop">🔗 Ton lien</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:20px; font-size:24px; font-weight:600; letter-spacing:.18em; color:var(--mute)"><span>DÉBUT</span><span>FIN</span></div>
+      <div style="position:relative; margin-top:40px; height:70px">
+        <span class="pill" style="position:absolute; left:0; top:0; border:2px solid rgba(210,85,63,.6); color:#e48a78; font-size:28px" data-cue="p5.14" data-anim="up">🔗 Lien dès le début</span>
+        <div class="strk" style="left:-6px; top:30px; width:330px" data-grow="p5.16,p5.16+0.3" data-axis="x"></div>
+        <span style="position:absolute; left:360px; top:10px; font-size:30px; color:#e48a78; font-weight:600" data-cue="p5.16+0.2" data-anim="up">✗ ça fait fuir</span>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- 5a · plan rempli -->
+  <section class="scene" data-from="p6" data-to="p6.9">
+    <div class="bg l"></div>
+    <div class="rig" data-cam="p6,1.07,0,0;p6.8,1,0,0">
+    <div class="a h" style="left:140px; top:300px" data-cue="p6.1" data-anim="up">Tu veux te lancer</div>
+    <div class="a sf" style="left:136px; top:370px; font-size:112px" data-cue="p6.7" data-anim="up">dans l'affiliation ?</div>
+    <div class="card" style="top:640px" data-cue="p6-0.5" data-anim="none">
+      <div class="lab">Ton plan affilié</div><div class="ttl">Premier lien</div><div class="sep"></div>
+      <div class="row"><span class="k">NICHE</span><span class="v">Cuisine</span></div>
+      <div class="row"><span class="k">PRODUIT</span><span class="v" style="color:var(--gold)">✓ Trouvé</span></div>
+      <div class="row"><span class="k">CONTENU</span><span class="v" style="color:var(--gold)">✓ Prêt</span></div>
+      <div class="sep"></div>
+      <div class="row" style="height:40px"><span class="k">ÉTAPES</span><span class="v" style="color:var(--gold)">3/3</span></div>
+      <div class="slots">
+        <div class="slot"><div class="badge" data-cue="p6.0" data-anim="pop"><b>✓</b><i>NICHE</i></div></div>
+        <div class="slot"><div class="badge" data-cue="p6.0+0.2" data-anim="pop"><b>✓</b><i>PRODUIT</i></div></div>
+        <div class="slot"><div class="badge" data-cue="p6.0+0.4" data-anim="pop"><b>✓</b><i>CONTENU</i></div></div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- 5b · DM -->
+  <section class="scene d" data-from="p6.9">
+    <div class="bg d"></div>
+    <div class="rig" data-cam="p6.9,1.06,0,30;END,1,0,0">
+    <div class="a h wt" style="left:140px; top:300px" data-cue="p6.9" data-anim="up">Écris-moi</div>
+    <div class="a sf" style="left:450px; top:262px; font-size:140px" data-cue="p6.10" data-anim="up">GO</div>
+    <div class="a h wt" style="left:640px; top:300px; color:#8b8578" data-cue="p6.11" data-anim="up">en DM</div>
+    <div class="card dk" style="top:520px; height:700px; padding:36px 40px" data-cue="p6.9" data-anim="up" data-d="0.5">
+      <div style="display:flex; align-items:center; gap:22px">
+        <div style="width:76px; height:76px; border-radius:50%; background:linear-gradient(150deg,#f1d68e,#8f6c25)"></div>
+        <div><div style="font-size:34px; font-weight:600">Messages</div><div style="font-size:24px; color:var(--mute)">Actif maintenant</div></div>
+      </div>
+      <div class="sep"></div>
+      <div style="height:330px; position:relative">
+        <div class="a bub" style="right:0; top:10px; background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; font-weight:700" data-cue="p6.12" data-anim="pop">GO</div>
+        <div class="a bub" style="left:0; top:150px; background:#2a2722; color:#e9e3d6" data-cue="p6.13+0.1" data-until="p6$" data-anim="type">Je te dis par où commencer 👇</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:20px">
+        <div style="flex:1; height:96px; border-radius:50px; background:#24221e; display:flex; align-items:center; padding:0 34px; font-size:38px; color:#e9e3d6">
+          <span data-cue="p6.10" data-until="p6.10+0.35" data-anim="type" data-out="p6.11+0.1">GO</span></div>
+        <div style="width:96px; height:96px; border-radius:50%; background:linear-gradient(150deg,#f1d68e,#c9a24a); display:flex; align-items:center; justify-content:center; font-size:44px; color:#16110a" data-cue="p6.11+0.1" data-anim="pop">↑</div>
+      </div>
+    </div>
+    <div class="center" style="top:1300px"><span style="font-size:26px; color:#6f6a60" data-cue="p6.9">Contenu éducatif · aucun résultat garanti</span></div>
+  </div>
+  </section>
+
+  <div id="hud" data-sfx-at="p2$+0.45|pop;p3$+0.45|pop;p5.13+0.65|pop"><div style="display:flex; justify-content:space-between; align-items:center"><span class="hl">TON PLAN</span><span id="hcnt">0/3</span></div>
+    <div class="hs"><i></i><i></i><i></i></div></div>
+  <div class="fb badge" style="width:120px; height:120px; inset:auto"><b>✓</b></div><div class="fb badge" style="width:120px; height:120px; inset:auto"><b>✓</b></div><div class="fb badge" style="width:120px; height:120px; inset:auto"><b>✓</b></div>
+  <div class="caps" id="caps"></div>
+</div><div id="flash"></div></div>
+</body>
+</html>
