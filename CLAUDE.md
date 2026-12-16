@@ -19,6 +19,13 @@ Le but : qualifier les prospects sur plusieurs vidéos **buzz** et **valeur**, p
 - Si un « abonne-toi » est voulu, le placer au début de la vidéo, jamais à la fin, et seulement si c'est vrai (ex. « je partage une vidéo tous les jours »).
 - Formulation de fin conseillée : « Si toi aussi tu veux te lancer dans l'affiliation, écris-moi / envoie-moi GO en DM… » (jamais « gagner un revenu » : promesse de gains).
 
+## Miniature (obligatoire à chaque vidéo)
+- **Chaque vidéo est livrée avec sa miniature** TikTok / Instagram : `heritage/miniatures/miniature_<video>.jpg` (1080×1920), générée par `python3 make_thumb.py <video>` (ajouter l'entrée dans `THUMBS`), envoyée juste après la vidéo et la légende.
+- Tout l'important dans la zone centrale 3:4 (y 240 → 1680) : c'est ce que montre la grille du profil.
+- 2 à 4 mots en très gros, lisibles en petit ; créer la curiosité sans donner la réponse ; ne pas répéter mot pour mot l'accroche.
+- Gabarits A à F dans `make_thumb.py` (en test : le propriétaire va choisir son préféré, puis on garde le même partout pour une grille cohérente).
+- Étiquette de couleur par type : Buzz rouge « 🔥 À SAVOIR », Valeur doré « 📌 À ENREGISTRER », Promotion noire « ⭐ LA FORMATION ».
+
 ## Style
 - **Voix off par défaut : ElevenLabs, voice ID `3Tp5mYhT9wrfnry9pzvV`** (voix de la bibliothèque, choisie par le propriétaire) : `./build2.sh <video> 3Tp5mYhT9wrfnry9pzvV <seed>` dans `heritage/`. Débit ×1,1 (hook ×1,18), pauses courtes. Clé API via le proxy (abonnement Creator, ~2 000 caractères par vidéo).
 - Ne jamais cloner ni copier cette voix hors d'ElevenLabs (voix d'un comédien réel, interdit par les CGU).
