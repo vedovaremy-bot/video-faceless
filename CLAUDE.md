@@ -27,6 +27,18 @@ Le but : qualifier les prospects sur plusieurs vidéos **buzz** et **valeur**, p
 - **Toujours une touche de rouge** sur chaque miniature (mot manuscrit rouge, liseré, tampon…).
 - Étiquette de couleur par type : Buzz rouge « 🔥 À SAVOIR », Valeur doré « 📌 À ENREGISTRER », Promotion noire « ⭐ LA FORMATION ».
 
+## Direction artistique « pro » (validée par le propriétaire : « incroyable, c'est parfait »)
+- **Référence : `heritage/videos/v50_pro2.html`** (vidéo `v50_pro2.mp4`) ; essai v51_pro3 = v50 + vrai téléphone animé + musique « pub tech » (`MUSIC=music3.py`), en attente d'avis.
+- Inspiré des vidéos « motion design » d'interfaces : **plus de feutre, de post-its ni de bonhommes** (« ça fait trop enfant »).
+- Fonds alternés **ivoire** (#f4efe4) / **noir** (#0e0d0b) à chaque étape ; doré #c9a24a ; touche de rouge #d2553f (erreur, ✗).
+- Typo : **Inter** (titres 600, -0,035em) + **Instrument Serif italique doré** pour les mots forts ; libellés en petites capitales espacées.
+- Cartes d'interface réalistes (rayon 44 px, ombre douce) qui s'animent : puces touchées, coches, badges, saisie, bouton envoyer.
+- **Un objet fil rouge qui progresse** (ex. « Ton plan affilié » 0/3 → 3/3) : il rétrécit dans le coin (HUD), les badges y volent à chaque étape, il revient en grand à la fin.
+- **Caméra vivante** via `window.onFrame` + `.rig[data-cam]` (poussées lentes, zooms sur l'action, sans couper les titres ni passer sous le HUD).
+- Accroche animée dès la 1re image (ex. grand « 3 » qui se range dans la phrase) ; scène de relance plein écran mot par mot avant l'étape clé (« celle que tout le monde rate »), **sans 2e appel à l'action**.
+- Fin : écran de messages où « GO » s'écrit et part en DM. Sous-titres : bulle sombre unique, mot actif doré.
+- Miniature associée : gabarit **G** (`make_thumb.py`).
+
 ## Style
 - **Voix off par défaut : ElevenLabs, voice ID `3Tp5mYhT9wrfnry9pzvV`** (voix de la bibliothèque, choisie par le propriétaire) : `./build2.sh <video> 3Tp5mYhT9wrfnry9pzvV <seed>` dans `heritage/`. Débit ×1,1 (hook ×1,18), pauses courtes. Clé API via le proxy (abonnement Creator, ~2 000 caractères par vidéo).
 - Ne jamais cloner ni copier cette voix hors d'ElevenLabs (voix d'un comédien réel, interdit par les CGU).
