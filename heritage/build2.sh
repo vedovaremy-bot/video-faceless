@@ -25,7 +25,7 @@ else
 fi
 node render2.js "videos/$name.html" "$out"
 dur=$(python3 -c "import json;print(json.load(open('$out/timing.json'))['duration'])")
-python3 "${MUSIC:-music2.py}" "$out" "$dur" "$seed"
+python3 "${MUSIC:-music3.py}" "$out" "$dur" "$seed"
 ffmpeg -loglevel error -y -i "$out/video_noaudio.mp4" -i "$out/voice.wav" -i "$out/music.wav" -filter_complex "
  [1:a]aresample=44100,highpass=f=70,equalizer=f=140:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-20dB:ratio=3.5:attack=5:release=80:makeup=3,aecho=0.8:0.4:30:0.05,asplit=2[v][sc];
  [2:a]volume=0.5[m];

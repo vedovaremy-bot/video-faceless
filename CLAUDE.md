@@ -19,16 +19,21 @@ Le but : qualifier les prospects sur plusieurs vidéos **buzz** et **valeur**, p
 - Si un « abonne-toi » est voulu, le placer au début de la vidéo, jamais à la fin, et seulement si c'est vrai (ex. « je partage une vidéo tous les jours »).
 - Formulation de fin conseillée : « Si toi aussi tu veux te lancer dans l'affiliation, écris-moi / envoie-moi GO en DM… » (jamais « gagner un revenu » : promesse de gains).
 
+## Légende (description du post)
+- **Courte** : 1 phrase d'accroche (curiosité), puis « Si toi aussi tu veux te lancer dans l'affiliation, écris-moi GO en DM. », puis 4 hashtags. Pas de liste détaillée du contenu.
+
 ## Miniature (obligatoire à chaque vidéo)
 - **Chaque vidéo est livrée avec sa miniature** TikTok / Instagram : `heritage/miniatures/miniature_<video>.jpg` (1080×1920), générée par `python3 make_thumb.py <video>` (ajouter l'entrée dans `THUMBS`), envoyée juste après la vidéo et la légende.
 - Tout l'important dans la zone centrale 3:4 (y 240 → 1680) : c'est ce que montre la grille du profil.
 - 2 à 4 mots en très gros, lisibles en petit ; créer la curiosité sans donner la réponse ; ne pas répéter mot pour mot l'accroche.
-- Gabarits A à F dans `make_thumb.py`, **validés par le propriétaire** : on peut les alterner librement (choisir celui qui colle au sujet), tant que la grille garde le même air de famille (fond carnet ivoire, feutre noir, doré).
+- Style pro : gabarit **G** par défaut (assorti aux vidéos). Anciens gabarits A à F dans `make_thumb.py`, **validés par le propriétaire** : on peut les alterner librement (choisir celui qui colle au sujet), tant que la grille garde le même air de famille (fond carnet ivoire, feutre noir, doré).
 - **Toujours une touche de rouge** sur chaque miniature (mot manuscrit rouge, liseré, tampon…).
 - Étiquette de couleur par type : Buzz rouge « 🔥 À SAVOIR », Valeur doré « 📌 À ENREGISTRER », Promotion noire « ⭐ LA FORMATION ».
 
 ## Direction artistique « pro » (validée par le propriétaire : « incroyable, c'est parfait »)
-- **Référence : `heritage/videos/v50_pro2.html`** (vidéo `v50_pro2.mp4`) ; essai v51_pro3 = v50 + vrai téléphone animé + musique « pub tech » (`MUSIC=music3.py`), en attente d'avis.
+- **TOUTES les vidéos se font désormais dans ce style** (demande du propriétaire). **Référence : `heritage/videos/v51_pro3.html`** (= v50_pro2 + vrai téléphone animé + musique « pub tech »), jugée « la meilleure ».
+- Musique : `music3.py` (« pub tech », désormais par défaut dans `build2.sh` ; `MUSIC=music2.py` pour l'ancienne).
+- Utiliser de vrais objets animés quand c'est possible (téléphone qui lit une vidéo, likes, barre de progression, carte lien qui monte).
 - Inspiré des vidéos « motion design » d'interfaces : **plus de feutre, de post-its ni de bonhommes** (« ça fait trop enfant »).
 - Fonds alternés **ivoire** (#f4efe4) / **noir** (#0e0d0b) à chaque étape ; doré #c9a24a ; touche de rouge #d2553f (erreur, ✗).
 - Typo : **Inter** (titres 600, -0,035em) + **Instrument Serif italique doré** pour les mots forts ; libellés en petites capitales espacées.
