@@ -52,3 +52,10 @@ Le but : qualifier les prospects sur plusieurs vidéos **buzz** et **valeur**, p
 - Voix de secours : Microsoft « Henri » (`./build2.sh <video> henri`).
 - DA : noir & doré (`heritage/shared/theme.css`), hook fort dans les 3 premières secondes, formats variés.
 - Ne pas parler de prix, aucune promesse de gains ; garder les mentions « lien affilié · aucun résultat garanti » quand un lien est évoqué.
+
+## Analyse des stats avant chaque vidéo (Markifact, lecture seule)
+- **Ne jamais publier via Markifact** (demande du propriétaire) : on livre la vidéo, la légende et la miniature, et c'est lui qui publie.
+- Avant chaque nouvelle vidéo : lire les dernières vidéos TikTok de **@lecodeducashh** (`tiktok_list_posts`, connexion « LeCodeDuCash » `b8a1cf7e-320b-4904-b970-b7eab6549ae2` ; ne pas utiliser « Vidéo.débile », un autre compte).
+- Repérer ce qui marche : temps moyen regardé, taux de vidéo vue en entier, likes / enregistrements, nouveaux abonnés, commentaires. Choisir le sujet, l'accroche et le format en conséquence, pour amener un maximum de gens jusqu'au « GO en DM ».
+- Résumer en 2 ou 3 lignes au propriétaire ce que l'analyse a montré et pourquoi la nouvelle vidéo est construite ainsi.
+- Premiers constats (17/12/2026, 10 vidéos) : les gens partent après 2 à 4 s sur des vidéos de ~25 s (vue en entier 0 à 3 %) ; la meilleure est « Lequel êtes-vous ? » (7,5 s en moyenne, 22 likes) → les accroches où le spectateur se reconnaît (« Tu es A ou B ? », « Si tu fais ça… ») marchent le mieux. v52 « Tu es A ou B ? » construite sur ce constat : relire ses stats pour confirmer.
