@@ -59,3 +59,10 @@ Le but : qualifier les prospects sur plusieurs vidéos **buzz** et **valeur**, p
 - Repérer ce qui marche : temps moyen regardé, taux de vidéo vue en entier, likes / enregistrements, nouveaux abonnés, commentaires. Choisir le sujet, l'accroche et le format en conséquence, pour amener un maximum de gens jusqu'au « GO en DM ».
 - Résumer en 2 ou 3 lignes au propriétaire ce que l'analyse a montré et pourquoi la nouvelle vidéo est construite ainsi.
 - Premiers constats (17/12/2026, 10 vidéos) : les gens partent après 2 à 4 s sur des vidéos de ~25 s (vue en entier 0 à 3 %) ; la meilleure est « Lequel êtes-vous ? » (7,5 s en moyenne, 22 likes) → les accroches où le spectateur se reconnaît (« Tu es A ou B ? », « Si tu fais ça… ») marchent le mieux. v52 « Tu es A ou B ? » construite sur ce constat : relire ses stats pour confirmer.
+
+## Stories (plusieurs fois par jour)
+- Générateur : `python3 story/stories.py <id>` dans `heritage/` → `story/<id>/slide_1..3.jpg` + `consignes.txt` (ajouter l'entrée dans `STORIES`). Style pro (ivoire / noir, doré, touche de rouge).
+- Une story = 2 ou 3 images : 1) accroche + **sticker interactif** (sondage, quiz, curseur, boîte à questions : zone en pointillés, le propriétaire colle le vrai sticker) ; 2) la réponse / la révélation, avec une boucle ouverte ; 3) « Réponds GO à cette story » (= GO en DM, seul appel à l'action).
+- `consignes.txt` dit quel sticker coller et **quoi répondre en DM** à ceux qui écrivent GO.
+- Mêmes règles que les vidéos : Héritage seulement dans les stories promo, pas de prix, aucune promesse de gains. Varier les formats d'une story à l'autre ; s'appuyer sur les stats TikTok (lecture seule). Ne rien publier : on livre les images.
+- Envoi automatique 3 fois par jour (tâche planifiée vers 9 h, 13 h et 19 h, heure de Paris).
