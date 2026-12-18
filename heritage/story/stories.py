@@ -21,6 +21,8 @@ HERE = Path(__file__).resolve().parent
 # ("ab", (A, B))                 deux cartes A / B
 # ("list", [(txt, "✓"|"✗"|"?")]) carte liste
 # ("sticker", "Sondage", "A / B") espace vide où coller le sticker (sans pointillés, demande du propriétaire)
+# ("chat", "Maman", [("in"|"out", texte), ...])  conversation de messages (situation)
+# ("notif", "App", "titre", "texte")              notification de téléphone (situation)
 # ("reply",)                     flèche vers la barre « Envoyer un message »
 # ("space", px)
 
@@ -39,6 +41,16 @@ STORIES = {
    "Image 2 : rien à ajouter (option : sticker « Curseur » 🔥 « Tu le fais déjà ? »).",
    "Image 3 : rien à ajouter. Les réponses « GO » arrivent dans tes DM.",
    "À envoyer en DM à ceux qui répondent GO : « Le réflexe n°2 : publier ta propre vidéo dès le lendemain, même imparfaite. C'est là qu'on passe de spectateur à créateur. Tu veux que je te dise par où commencer ? »",
+ ]),
+
+ "s02_maman": dict(type="buzz", slides=[
+   [("tag", "😅 SITUATION"), ("h", "Quand tu expliques l'affiliation"), ("big", "à ta mère…"),
+    ("chat", "Maman ❤️", [("in", "Tu fais quoi comme travail exactement ?"), ("out", "De l'affiliation"),
+                          ("in", "C'est légal ça ?"), ("out", "Je recommande des produits que j'utilise"),
+                          ("in", "Donc tu regardes TikTok toute la journée 🙄")])],
+ ], consignes=[
+   "Image unique (story « situation », juste pour faire réagir, pas d'appel à l'action) : colle un sticker CURSEUR 😂 en haut à droite, à côté de l'étiquette SITUATION, question « Trop vrai ? ».",
+   "Si quelqu'un répond en DM : « Haha toi aussi ? Tu fais déjà de l'affiliation ou tu y penses ? » (ça ouvre la discussion, puis GO / par où commencer comme d'habitude).",
  ]),
 }
 
@@ -71,6 +83,20 @@ body.d { background:radial-gradient(120% 70% at 50% 40%, #1a1814 0%, #0e0d0b 65%
 .ok { background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; } .no { background:#d2553f; color:#fff; } .q { border:3px solid #d2553f; color:#d2553f; }
 .stk { height:250px; border:4px dashed rgba(201,162,74,.75); border-radius:40px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#a88a46; }
 .stk b { font-size:30px; letter-spacing:.2em; } .stk span { font-size:36px; font-weight:600; color:#8b8578; }
+.chat { border-radius:44px; padding:34px 34px 40px; background:#fff; box-shadow:0 40px 80px -40px rgba(80,60,25,.35); display:flex; flex-direction:column; gap:18px; }
+.d .chat { background:#191815; border:1px solid rgba(255,255,255,.07); }
+.ch { display:flex; gap:20px; align-items:center; padding-bottom:22px; border-bottom:1px solid rgba(20,18,15,.08); margin-bottom:6px; }
+.d .ch { border-bottom-color:rgba(255,255,255,.08); }
+.ch b { font-size:36px; } .ch small { display:block; font-size:24px; color:#8b8578; }
+.av { width:72px; height:72px; border-radius:50%; background:linear-gradient(150deg,#f1d68e,#8f6c25); }
+.bb { max-width:78%; font-size:38px; line-height:1.25; font-weight:500; padding:20px 30px; border-radius:34px; }
+.bb.in { align-self:flex-start; background:#efe9dd; color:#14120f; border-bottom-left-radius:10px; }
+.d .bb.in { background:#2a2722; color:#e9e3d6; }
+.bb.out { align-self:flex-end; background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; border-bottom-right-radius:10px; }
+.nt { display:flex; gap:24px; align-items:flex-start; padding:30px 34px; border-radius:40px; background:rgba(255,255,255,.85); box-shadow:0 30px 60px -30px rgba(0,0,0,.4); font-size:34px; line-height:1.3; }
+.d .nt { background:rgba(40,38,34,.92); color:#f4efe4; }
+.ni { width:76px; height:76px; border-radius:20px; background:linear-gradient(150deg,#f1d68e,#c9a24a); flex:none; }
+.nh { display:flex; justify-content:space-between; font-size:24px; color:#8b8578; letter-spacing:.1em; margin-bottom:6px; }
 .reply { position:absolute; left:110px; right:110px; bottom:250px; text-align:center; font-size:34px; font-weight:600; color:#c9a24a; letter-spacing:.06em; }
 .reply div { font-size:90px; line-height:1; margin-top:6px; }
 '''
@@ -90,6 +116,11 @@ def block(b, kind):
         cls = {"✓": "ok", "✗": "no", "?": "q"}
         return '<div class="card">' + "".join(f'<div class="row"><span>{e(x)}</span><span class="pill {cls[m]}">{m}</span></div>' for x, m in b[1]) + '</div>'
     if t == "sticker": return '<div style="height:250px"></div>'  # place libre pour le vrai sticker (pas de pointillés)
+    if t == "chat":
+        bub = "".join(f'<div class="bb {w}">{e(x)}</div>' for w, x in b[2])
+        return f'<div class="chat"><div class="ch"><span class="av"></span><div><b>{e(b[1])}</b><small>en ligne</small></div></div>{bub}</div>'
+    if t == "notif":
+        return f'<div class="nt"><div class="ni"></div><div style="flex:1"><div class="nh"><b>{e(b[1].upper())}</b><span>maintenant</span></div><b>{e(b[2])}</b><div>{e(b[3])}</div></div></div>'
     if t == "reply":   return '<div class="reply">RÉPONDS ICI<div>↓</div></div>'
     raise ValueError(t)
 
