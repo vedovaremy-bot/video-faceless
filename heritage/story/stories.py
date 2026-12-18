@@ -4,8 +4,8 @@
     python3 story/stories.py <id>        -> story/<id>/slide_1.jpg ... + consignes.txt
 
 Chaque story = 2 ou 3 images à poster à la suite. Les stickers interactifs
-(sondage, quiz, curseur, question) ne peuvent pas être dessinés : on laisse une
-zone en pointillés à l'endroit où les coller, et consignes.txt dit quoi mettre.
+(sondage, quiz, curseur, question) ne peuvent pas être dessinés : on laisse un
+espace vide (sans pointillés) à l'endroit où les coller, et consignes.txt dit quoi mettre.
 Zones sûres : rien d'important au-dessus de y=250 ni sous y=1580 (barre d'Instagram).
 """
 import json, os, subprocess, sys, html
@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 # ("txt", texte)                 paragraphe
 # ("ab", (A, B))                 deux cartes A / B
 # ("list", [(txt, "✓"|"✗"|"?")]) carte liste
-# ("sticker", "Sondage", "A / B") zone pointillée où coller le sticker
+# ("sticker", "Sondage", "A / B") espace vide où coller le sticker (sans pointillés, demande du propriétaire)
 # ("reply",)                     flèche vers la barre « Envoyer un message »
 # ("space", px)
 
@@ -89,7 +89,7 @@ def block(b, kind):
     if t == "list":
         cls = {"✓": "ok", "✗": "no", "?": "q"}
         return '<div class="card">' + "".join(f'<div class="row"><span>{e(x)}</span><span class="pill {cls[m]}">{m}</span></div>' for x, m in b[1]) + '</div>'
-    if t == "sticker": return f'<div class="stk"><b>STICKER {e(b[1].upper())} ICI</b><span>{e(b[2])}</span></div>'
+    if t == "sticker": return '<div style="height:250px"></div>'  # place libre pour le vrai sticker (pas de pointillés)
     if t == "reply":   return '<div class="reply">RÉPONDS ICI<div>↓</div></div>'
     raise ValueError(t)
 

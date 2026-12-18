@@ -62,7 +62,7 @@ Le but : qualifier les prospects sur plusieurs vidéos **buzz** et **valeur**, p
 
 ## Stories (plusieurs fois par jour)
 - Générateur : `python3 story/stories.py <id>` dans `heritage/` → `story/<id>/slide_1..3.jpg` + `consignes.txt` (ajouter l'entrée dans `STORIES`). Style pro (ivoire / noir, doré, touche de rouge).
-- Une story = 2 ou 3 images : 1) accroche + **sticker interactif** (sondage, quiz, curseur, boîte à questions : zone en pointillés, le propriétaire colle le vrai sticker) ; 2) la réponse / la révélation, avec une boucle ouverte ; 3) « Réponds GO à cette story » (= GO en DM, seul appel à l'action).
+- Une story = 2 ou 3 images : 1) accroche + **sticker interactif** (sondage, quiz, curseur, boîte à questions : on laisse un espace vide, **sans pointillés** (demande du propriétaire), où il colle le vrai sticker) ; 2) la réponse / la révélation, avec une boucle ouverte ; 3) « Réponds GO à cette story » (= GO en DM, seul appel à l'action).
 - `consignes.txt` dit quel sticker coller et **quoi répondre en DM** à ceux qui écrivent GO.
 - Mêmes règles que les vidéos : Héritage seulement dans les stories promo, pas de prix, aucune promesse de gains. Varier les formats d'une story à l'autre ; s'appuyer sur les stats TikTok (lecture seule). Ne rien publier : on livre les images.
 - Envoi automatique 3 fois par jour (tâche planifiée vers 9 h, 13 h et 19 h, heure de Paris).
