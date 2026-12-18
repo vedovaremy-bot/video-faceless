@@ -67,6 +67,21 @@ STORIES = {
    "Image 3 : rien à ajouter. Les réponses « GO » arrivent dans tes DM.",
    "À envoyer en DM à ceux qui répondent GO : « Le 3e ingrédient : un seul appel à l'action, toujours le même, à la fin de chaque contenu. Les gens savent exactement quoi faire. Tu veux que je te dise par où commencer ? »",
  ]),
+
+ "s04_curseur2027": dict(type="buzz", slides=[
+   [("tag", "🔥 HONNÊTEMENT"), ("h", "Sur 10, ton envie de te lancer"), ("big", "en 2027\u00a0?"),
+    ("txt", "Glisse le curseur, personne ne voit ta réponse à part moi 👀"), ("sticker", "Curseur", "🔥")],
+   [("tag", "SI TU AS MIS PLUS DE 5"), ("h", "Ce qui bloque,"), ("big", "c'est rarement l'envie."),
+    ("list", [("L'envie", "✓"), ("Un téléphone", "✓"), ("Savoir par où commencer", "?")]),
+    ("txt", "Le 3e, c'est là que presque tout le monde reste coincé.")],
+   [("tag", "TON POINT DE DÉPART"), ("h", "Tu veux le tien ?"), ("big", "Réponds GO."),
+    ("txt", "Écris GO en réponse à cette story, je te dis par où commencer en DM."), ("reply",)],
+ ], consignes=[
+   "Image 1 : colle un sticker CURSEUR avec l'émoji 🔥 sous le texte, question « Ton envie de te lancer ? ». Tu vois les notes de chacun : écris en DM à ceux qui mettent un curseur haut (« J'ai vu ton 🔥, tu penses à quoi ? »).",
+   "Image 2 : rien à ajouter.",
+   "Image 3 : rien à ajouter. Les réponses « GO » arrivent dans tes DM.",
+   "À envoyer en DM à ceux qui répondent GO : « Top ! Pour savoir par où commencer, dis-moi juste : tu as déjà une idée de sujet (sport, cuisine, tech…) ou tu pars de zéro ? » (puis tu enchaînes comme d'habitude).",
+ ]),
 }
 
 TAGC = {"buzz": "#d2553f", "valeur": "#c9a24a", "promo": "#14120f"}
