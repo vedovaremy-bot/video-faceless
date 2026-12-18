@@ -52,6 +52,21 @@ STORIES = {
    "Image unique (story « situation », juste pour faire réagir, pas d'appel à l'action) : colle un sticker CURSEUR 😂 en haut à droite, à côté de l'étiquette SITUATION, question « Trop vrai ? ».",
    "Si quelqu'un répond en DM : « Haha toi aussi ? Tu fais déjà de l'affiliation ou tu y penses ? » (ça ouvre la discussion, puis GO / par où commencer comme d'habitude).",
  ]),
+
+ "s03_vraifaux": dict(type="valeur", slides=[
+   [("tag", "🎯 VRAI OU FAUX ?"), ("h", "Pour faire de l'affiliation,"), ("big", "il faut beaucoup d'abonnés."),
+    ("txt", "Réponds avant de passer à la suite 👇"), ("sticker", "Quiz", "Vrai / Faux")],
+   [("tag", "LA RÉPONSE"), ("h", "Faux."), ("big", "Ce qui compte vraiment :"),
+    ("list", [("Beaucoup d'abonnés", "✗"), ("Une niche claire", "✓"), ("Du contenu qui aide", "✓"), ("Le 3e ingrédient", "?")]),
+    ("txt", "Le 3e, presque personne n'y pense.")],
+   [("tag", "LE 3e INGRÉDIENT"), ("h", "Tu veux savoir lequel ?"), ("big", "Réponds GO."),
+    ("txt", "Écris GO en réponse à cette story, je te l'envoie en DM."), ("reply",)],
+ ], consignes=[
+   "Image 1 : colle un sticker QUIZ sous le texte. Question : « Vrai ou faux ? » · Réponses : « Vrai » / « Faux » (bonne réponse : Faux).",
+   "Image 2 : rien à ajouter.",
+   "Image 3 : rien à ajouter. Les réponses « GO » arrivent dans tes DM.",
+   "À envoyer en DM à ceux qui répondent GO : « Le 3e ingrédient : un seul appel à l'action, toujours le même, à la fin de chaque contenu. Les gens savent exactement quoi faire. Tu veux que je te dise par où commencer ? »",
+ ]),
 }
 
 TAGC = {"buzz": "#d2553f", "valeur": "#c9a24a", "promo": "#14120f"}
