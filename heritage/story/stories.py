@@ -82,6 +82,17 @@ STORIES = {
    "Image 3 : rien à ajouter. Les réponses « GO » arrivent dans tes DM.",
    "À envoyer en DM à ceux qui répondent GO : « Top ! Pour savoir par où commencer, dis-moi juste : tu as déjà une idée de sujet (sport, cuisine, tech…) ou tu pars de zéro ? » (puis tu enchaînes comme d'habitude).",
  ]),
+
+ "s05_vues": dict(type="buzz", slides=[
+   [("tag", "😅 SITUATION"), ("h", "Toi, 5 minutes après avoir posté"), ("big", "ta vidéo\u00a0:"),
+    ("notif", "Ta vidéo", "Ta vidéo est en ligne 🎉", "Elle est maintenant visible par tout le monde."),
+    ("notif", "Ta vidéo", "12 vues", "Rafraîchi il y a 1 min"),
+    ("notif", "Ta vidéo", "12 vues", "Rafraîchi il y a 10 s"),
+    ("notif", "Ta vidéo", "13 vues 🤯", "C'était sûrement ta mère.")],
+ ], consignes=[
+   "Image unique (story « situation », juste pour faire réagir, pas d'appel à l'action) : colle un sticker CURSEUR 😭 en haut à droite, à côté de l'étiquette SITUATION, question « Toi aussi ? ».",
+   "Si quelqu'un répond en DM : « Haha on est tous passés par là 😅 Tu postes sur quoi en ce moment ? » (puis par où commencer / GO comme d'habitude).",
+ ]),
 }
 
 TAGC = {"buzz": "#d2553f", "valeur": "#c9a24a", "promo": "#14120f"}
