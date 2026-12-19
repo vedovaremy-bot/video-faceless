@@ -108,6 +108,22 @@ STORIES = {
    "Image 3 : rien à ajouter. Les réponses « GO » arrivent dans tes DM.",
    "À envoyer en DM à ceux qui répondent GO : « Avec plaisir ! Pour te dire par où commencer, dis-moi : tu as déjà une idée de sujet (sport, cuisine, tech…) ou tu pars de zéro ? »",
  ]),
+
+ "s07_lequel": dict(type="buzz", slides=[
+   [("tag", "🔥 SOIS HONNÊTE"), ("h", "Quand il s'agit de te lancer,"), ("big", "tu es lequel ?"),
+    ("list", [("📱 Le scrolleur", "A"), ("📅 Le « je commence lundi »", "B"), ("🎬 Celui qui poste", "C")]),
+    ("sticker", "Sondage", "A / B / C")],
+   [("tag", "SI TU AS RÉPONDU B"), ("h", "Mauvaise nouvelle :"), ("big", "lundi n'arrive jamais."),
+    ("list", [("Attendre d'être prêt", "✗"), ("Attendre le bon moment", "✗"), ("La seule chose à faire", "?")]),
+    ("txt", "Et c'est beaucoup plus simple que tu crois.")],
+   [("tag", "LA SEULE CHOSE À FAIRE"), ("h", "Tu veux savoir laquelle ?"), ("big", "Réponds GO."),
+    ("txt", "Écris GO en réponse à cette story, je te l'envoie en DM."), ("reply",)],
+ ], consignes=[
+   "Image 1 : colle un sticker SONDAGE sous la liste, question « Tu es lequel ? » · Réponses : « A 📱 » / « B 📅 » / « C 🎬 ».",
+   "Image 2 : rien à ajouter.",
+   "Image 3 : rien à ajouter. Les réponses « GO » arrivent dans tes DM.",
+   "À envoyer en DM à ceux qui répondent GO : « La seule chose à faire : choisir ton sujet aujourd'hui, pas lundi. Juste ça. Tu as déjà une idée (sport, cuisine, tech…) ou tu veux que je t'aide à choisir ? »",
+ ]),
 }
 
 TAGC = {"buzz": "#d2553f", "valeur": "#c9a24a", "promo": "#14120f"}
@@ -136,6 +152,7 @@ body.d { background:radial-gradient(120% 70% at 50% 40%, #1a1814 0%, #0e0d0b 65%
 .row { display:flex; justify-content:space-between; align-items:center; height:104px; font-size:40px; font-weight:600; letter-spacing:-0.02em; }
 .row + .row { border-top:1px solid rgba(20,18,15,.08); } .d .row + .row { border-top-color:rgba(255,255,255,.08); }
 .pill { font-size:34px; font-weight:700; width:76px; height:64px; border-radius:22px; display:flex; align-items:center; justify-content:center; }
+.lt { background:#191815; color:#e6c878; border:2px solid #c9a24a; } .d .lt { background:transparent; }
 .ok { background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; } .no { background:#d2553f; color:#fff; } .q { border:3px solid #d2553f; color:#d2553f; }
 .stk { height:250px; border:4px dashed rgba(201,162,74,.75); border-radius:40px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#a88a46; }
 .stk b { font-size:30px; letter-spacing:.2em; } .stk span { font-size:36px; font-weight:600; color:#8b8578; }
@@ -170,7 +187,7 @@ def block(b, kind):
                                            for c, (L, x, y) in zip("ab", b[1])) + '</div>'
     if t == "list":
         cls = {"✓": "ok", "✗": "no", "?": "q"}
-        return '<div class="card">' + "".join(f'<div class="row"><span>{e(x)}</span><span class="pill {cls[m]}">{m}</span></div>' for x, m in b[1]) + '</div>'
+        return '<div class="card">' + "".join(f'<div class="row"><span>{e(x)}</span><span class="pill {cls.get(m, 'lt')}">{m}</span></div>' for x, m in b[1]) + '</div>'
     if t == "sticker": return '<div style="height:250px"></div>'  # place libre pour le vrai sticker (pas de pointillés)
     if t == "chat":
         bub = "".join(f'<div class="bb {w}">{e(x)}</div>' for w, x in b[2])
