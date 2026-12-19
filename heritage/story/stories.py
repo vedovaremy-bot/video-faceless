@@ -93,6 +93,21 @@ STORIES = {
    "Image unique (story « situation », juste pour faire réagir, pas d'appel à l'action) : colle un sticker CURSEUR 😭 en haut à droite, à côté de l'étiquette SITUATION, question « Toi aussi ? ».",
    "Si quelqu'un répond en DM : « Haha on est tous passés par là 😅 Tu postes sur quoi en ce moment ? » (puis par où commencer / GO comme d'habitude).",
  ]),
+
+ "s06_questions": dict(type="valeur", slides=[
+   [("tag", "💬 À TOI"), ("h", "Pose-moi ta question"), ("big", "sur l'affiliation."),
+    ("txt", "Même celle que tu n'oses pas poser. Je réponds à tout en story 👇"), ("sticker", "Questions", "")],
+   [("tag", "QUAND ON DÉBUTE"), ("h", "Les 3 questions"), ("big", "qu'on se pose tous\u00a0:"),
+    ("list", [("Il faut beaucoup d'abonnés ?", "✗"), ("Il faut montrer son visage ?", "✗"), ("Par où je commence ?", "?")]),
+    ("txt", "Les deux premières : non. La 3e dépend de toi.")],
+   [("tag", "LA 3e QUESTION"), ("h", "Tu veux ta réponse ?"), ("big", "Réponds GO."),
+    ("txt", "Écris GO en réponse à cette story, je te dis par où commencer en DM."), ("reply",)],
+ ], consignes=[
+   "Image 1 : colle un sticker QUESTIONS sous le texte, avec « Ta question sur l'affiliation ? ». Les questions reçues = idées de prochaines stories et vidéos (envoie-les-moi !).",
+   "Image 2 : rien à ajouter.",
+   "Image 3 : rien à ajouter. Les réponses « GO » arrivent dans tes DM.",
+   "À envoyer en DM à ceux qui répondent GO : « Avec plaisir ! Pour te dire par où commencer, dis-moi : tu as déjà une idée de sujet (sport, cuisine, tech…) ou tu pars de zéro ? »",
+ ]),
 }
 
 TAGC = {"buzz": "#d2553f", "valeur": "#c9a24a", "promo": "#14120f"}
