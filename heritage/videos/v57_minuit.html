@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Minuit (pro)</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  @font-face { font-family:"Serif"; font-style:italic; src:url(../fonts/InstrumentSerif-Italic.woff2); }
+  :root { --ivory:#f4efe4; --night:#0e0d0b; --ink:#14120f; --mute:#8b8578; --gold:#c9a24a; --goldL:#e6c878; --red:#d2553f; --sans:"Inter", system-ui, sans-serif; }
+  html, body { background: var(--ivory); }
+  canvas#silk, canvas#dust, .vignette { display:none; }
+  #stage { font-family: var(--sans); }
+  .bg { position:absolute; inset:0; }
+  .bg.l { background: radial-gradient(120% 70% at 50% 40%, #faf6ee 0%, var(--ivory) 60%, #ebe3d2 100%); }
+  .bg.d { background: radial-gradient(120% 70% at 50% 40%, #1a1814 0%, var(--night) 65%, #070605 100%); }
+  .a { position:absolute; white-space:nowrap; }
+  .h { font-weight:600; font-size:64px; letter-spacing:-0.035em; color:var(--ink); }
+  .d .h, .h.wt { color:#f4efe4; }
+  .sf { font-family:"Serif"; font-style:italic; font-weight:400; letter-spacing:-0.01em; color:var(--gold); }
+  .num { font-weight:600; font-size:30px; letter-spacing:.2em; color:var(--gold); }
+  .card { position:absolute; left:140px; width:800px; border-radius:44px; background:#fff; padding:44px 50px;
+    box-shadow: 0 40px 80px -40px rgba(80,60,25,.35), 0 2px 6px rgba(80,60,25,.06); border:1px solid rgba(20,18,15,.05); }
+  .card.dk { background:#191815; border:1px solid rgba(255,255,255,.07); box-shadow: 0 40px 90px -30px rgba(0,0,0,.8); color:#f4efe4; }
+  .lab { font-size:22px; font-weight:600; letter-spacing:.22em; color:var(--mute); text-transform:uppercase; }
+  .ttl { font-size:48px; font-weight:700; letter-spacing:-0.03em; margin-top:10px; }
+  .sep { height:1px; background:rgba(20,18,15,.08); margin:30px 0; }
+  .dk .sep { background:rgba(255,255,255,.08); }
+  .row { display:flex; align-items:center; justify-content:space-between; height:84px; }
+  .row .k { font-size:22px; font-weight:600; letter-spacing:.2em; color:var(--mute); }
+  .ph { width:300px; height:18px; border-radius:10px; background:#eee8dc; }
+  .v { font-size:36px; font-weight:600; letter-spacing:-0.02em; }
+  .slots { display:flex; gap:26px; margin-top:24px; }
+  .slot { width:150px; height:150px; border-radius:34px; border:3px dashed #ddd4c3; position:relative; }
+  .badge { position:absolute; inset:-3px; border-radius:34px; background:linear-gradient(150deg,#f1d68e,#c9a24a 55%,#8f6c25); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:#1a1407; box-shadow:0 14px 26px -10px rgba(140,105,35,.6), inset 0 2px 0 rgba(255,255,255,.5); }
+  .badge b { font-size:54px; line-height:1; } .badge i { font-style:normal; font-size:20px; font-weight:700; letter-spacing:.15em; margin-top:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:22px; margin-top:34px; }
+  .chip { font-size:40px; font-weight:500; padding:20px 38px; border-radius:60px; border:2px solid rgba(255,255,255,.14); color:#cfc9bd; transition:none; }
+  .chip.hi { border-color:var(--gold); color:#fff; box-shadow:0 0 0 6px rgba(201,162,74,.15); }
+  .chip.off { border-color:rgba(255,255,255,.14); color:#cfc9bd; box-shadow:none; }
+  .chip.sel { background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; border-color:transparent; box-shadow:0 12px 30px -10px rgba(201,162,74,.7); }
+  .tap { position:absolute; width:120px; height:120px; border-radius:50%; border:4px solid rgba(255,255,255,.7); background:rgba(255,255,255,.12); }
+  .pill { font-size:30px; font-weight:600; padding:12px 28px; border-radius:40px; }
+  .pill.g { background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; box-shadow:0 10px 22px -8px rgba(201,162,74,.7); }
+  .pill.n { background:#f0ebe1; color:#a29b8c; }
+  .seg { position:absolute; height:64px; top:0; border-radius:18px; transform-origin:left center; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:600; }
+  .strk { position:absolute; height:5px; background:var(--red); transform-origin:left center; border-radius:4px; }
+  .bub { font-size:42px; font-weight:500; padding:24px 36px; border-radius:40px; }
+  .caps { top:1430px; }
+  .cap { left:0; right:0; margin:0 auto; width:fit-content; font-size:44px; font-weight:600; letter-spacing:-0.02em; text-shadow:none;
+    background:rgba(14,13,11,.88); padding:14px 30px; border-radius:22px; border:1px solid rgba(201,162,74,.25); }
+  .cap .w { margin:0 .13em; color:#f4efe4; }
+  .cap .w.on { color:var(--goldL); }
+  .rig { position:absolute; inset:0; transform-origin:50% 50%; }
+  #hud { position:absolute; left:700px; top:175px; width:250px; padding:18px 22px 20px; border-radius:26px; background:rgba(22,21,18,.92);
+    border:1px solid rgba(201,162,74,.35); box-shadow:0 20px 40px -20px rgba(0,0,0,.6); opacity:0; transform-origin:50% 50%; }
+  .hl { font-size:19px; font-weight:600; letter-spacing:.2em; color:#9c9587; } #hcnt { font-size:30px; font-weight:700; color:var(--goldL); }
+  .hs { display:flex; gap:12px; margin-top:12px; } .hs i { width:52px; height:52px; border-radius:14px; border:2px dashed rgba(255,255,255,.2); }
+  .hs i.f { border:none; background:linear-gradient(150deg,#f1d68e,#c9a24a 55%,#8f6c25); box-shadow:0 6px 12px -4px rgba(201,162,74,.6); }
+  .fb { position:absolute !important; left:0; top:0; opacity:0; transform-origin:0 0; border-radius:30px !important; }
+  .li { position:absolute; left:140px; font-size:42px; font-weight:600; letter-spacing:-0.02em; color:#f4efe4; display:flex; align-items:center; gap:22px; white-space:nowrap; }
+  .li i { font-style:normal; width:60px; height:60px; border-radius:50%; background:rgba(201,162,74,.16); color:var(--goldL); display:flex; align-items:center; justify-content:center; font-size:30px; }
+  .li.gl { color:var(--goldL); } .li.gl i { background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; }
+  .phone { position:absolute; left:570px; top:610px; width:415px; height:820px; border-radius:72px; background:linear-gradient(160deg,#2f2d29,#070706 30%,#121110);
+    padding:14px; box-shadow:0 60px 100px -30px rgba(0,0,0,.9), 0 0 0 2px #3c3933, inset 0 0 0 2px #000; }
+  .scr { position:relative; width:100%; height:100%; border-radius:58px; overflow:hidden; background:#3a2b1d; }
+  .food { position:absolute; inset:0; width:100%; height:100%; }
+  .scr::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 22%,transparent 62%,rgba(0,0,0,.6) 100%); }
+  .island { position:absolute; left:50%; top:14px; width:118px; height:34px; margin-left:-59px; border-radius:20px; background:#000; z-index:3; }
+  .prog { position:absolute; left:26px; right:26px; top:64px; height:5px; border-radius:3px; background:rgba(255,255,255,.3); z-index:3; }
+  .pf { height:100%; border-radius:3px; background:#fff; transform-origin:left center; }
+  .stk { position:absolute; left:34px; right:34px; top:150px; z-index:3; text-align:center; font-size:30px; font-weight:700; line-height:1.25; color:#14120f;
+    background:#fff; border-radius:14px; padding:14px 10px; box-shadow:0 10px 20px -8px rgba(0,0,0,.5); }
+  .rail { position:absolute; right:16px; bottom:220px; z-index:3; display:flex; flex-direction:column; gap:22px; align-items:center; color:#fff; }
+  .rail div { display:flex; flex-direction:column; align-items:center; } .rail b { font-size:18px; font-weight:600; margin-top:2px; }
+  .hrt { color:#fff; display:flex; } .hrt.lk { color:#ff3b5c; transform:scale(1.15); }
+  .meta { position:absolute; left:24px; right:90px; bottom:120px; z-index:3; color:#fff; font-size:22px; line-height:1.35; text-shadow:0 2px 6px rgba(0,0,0,.6); }
+  .meta b { font-size:24px; }
+  .lnk { position:absolute; left:18px; right:18px; bottom:26px; z-index:4; display:flex; gap:14px; align-items:center; padding:14px 18px; border-radius:20px;
+    background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; font-size:24px; line-height:1.2; box-shadow:0 12px 24px -8px rgba(0,0,0,.5); }
+  .lnk span { font-size:34px; } .lnk small { font-size:19px; font-weight:600; opacity:.75; }
+
+  .feed { position:absolute; left:0; top:0; width:100%; }
+  .tile { height:792px; display:flex; align-items:center; justify-content:center; font-size:190px; position:relative; }
+  .tile small { position:absolute; left:24px; bottom:120px; font-size:22px; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.6); font-weight:600; }
+  .who { position:absolute; top:600px; width:420px; height:600px; border-radius:44px; padding:40px; box-sizing:border-box; }
+  .who .L { font-size:330px; line-height:1; margin-top:20px; text-align:center; }
+  .stat { font-size:30px; font-weight:600; color:var(--mute); letter-spacing:.18em; }
+  .bigv { font-size:72px; font-weight:700; letter-spacing:-0.03em; margin-top:6px; }
+  .pause { position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:50%; background:rgba(0,0,0,.55); z-index:5;
+    display:flex; align-items:center; justify-content:center; font-size:60px; color:#fff; }
+  .ring { position:absolute; inset:-10px; border-radius:82px; border:5px solid var(--gold); box-shadow:0 0 0 12px rgba(201,162,74,.18); }
+  .chk { font-size:30px; font-weight:700; padding:10px 24px; border-radius:30px; background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; }
+  .bar { height:16px; border-radius:10px; background:rgba(255,255,255,.1); overflow:hidden; margin-top:22px; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,#c9a24a,#f1d68e); transform-origin:left center; }
+  .col { flex:1; padding:10px 0; }
+  .dm { position:absolute; inset:0; background:#0f0e0c; padding:80px 22px 0; display:flex; flex-direction:column; gap:16px; }
+  .dmh { display:flex; align-items:center; gap:14px; padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,.08); color:#f4efe4; }
+  .dmh i { width:54px; height:54px; border-radius:50%; background:linear-gradient(150deg,#7aa6d8,#3d5a80); }
+  .dmh b { font-size:26px; } .dmh small { display:block; font-size:18px; color:#8b8578; }
+  .bi { position:relative; max-width:82%; font-size:26px; line-height:1.25; padding:16px 20px; border-radius:26px; }
+  .bi.in { align-self:flex-start; background:#2a2722; color:#e9e3d6; border-bottom-left-radius:8px; }
+  .bi.out { align-self:flex-end; background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; border-bottom-right-radius:8px; }
+  .lc { align-self:flex-end; width:82%; border-radius:22px; overflow:hidden; background:#1d1b18; border:1px solid rgba(201,162,74,.4); color:#f4efe4; }
+  .lc .im { height:150px; background:linear-gradient(150deg,#3d5a80,#1d2d44); display:flex; align-items:center; justify-content:center; font-size:90px; }
+  .lc div { padding:12px 16px; font-size:22px; } .lc small { display:block; font-size:18px; color:#8b8578; }
+  .ord { position:absolute; inset:0; background:#f4efe4; padding:110px 30px 0; color:#14120f; text-align:center; }
+  .ord .ok { width:130px; height:130px; margin:30px auto 20px; border-radius:50%; background:linear-gradient(150deg,#7fd19b,#2f9e5b); color:#fff; font-size:70px; display:flex; align-items:center; justify-content:center; }
+  .ord b { font-size:34px; display:block; } .ord small { display:block; font-size:22px; color:#8b8578; margin-top:8px; }
+  .ord .it { margin-top:34px; display:flex; gap:16px; align-items:center; text-align:left; background:#fff; border-radius:20px; padding:16px; box-shadow:0 10px 24px -14px rgba(0,0,0,.3); font-size:24px; }
+  .ord .it span { width:80px; height:80px; border-radius:14px; background:linear-gradient(150deg,#3d5a80,#1d2d44); display:flex; align-items:center; justify-content:center; font-size:46px; }
+  .stamp { padding:14px 30px; border:5px solid var(--red); color:var(--red); border-radius:18px; font-size:44px; font-weight:800; letter-spacing:.12em; transform:rotate(-6deg); }
+  .hv { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:20px; font-weight:600; letter-spacing:.12em; color:#9c9587; }
+  .hv b { font-size:30px; letter-spacing:0; }
+  .vd { position:absolute; inset:0; overflow:hidden; background:#0f0e0c; }
+  .vd .rl { position:absolute; left:0; right:0; top:0; }
+  .vd .po { height:820px; position:relative; display:flex; align-items:center; justify-content:center; font-size:150px; }
+  .vd .me { flex-direction:column; background:radial-gradient(circle at 50% 40%,#2a2316,#0f0e0c 70%); color:#f4efe4; text-align:center; }
+  .vd .me b { font-size:40px; font-weight:600; letter-spacing:-0.03em; } .vd .me i { font-family:"Serif"; font-size:64px; color:var(--goldL); }
+  .vd .me .go { margin-top:26px; padding:10px 26px; border-radius:22px; background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; font-size:24px; font-weight:700; }
+  .clk { font-weight:600; letter-spacing:-0.05em; font-variant-numeric:tabular-nums; }
+  .nt { position:absolute; left:140px; width:800px; border-radius:44px; background:#fff; padding:40px 50px; box-shadow:0 40px 90px -40px rgba(60,45,20,.45); color:#14120f; }
+  .nt .ro { display:flex; align-items:center; gap:24px; font-size:44px; font-weight:600; letter-spacing:-0.02em; margin-top:26px; }
+  .nt .bx { width:58px; height:58px; border-radius:16px; border:4px solid #c8c1b3; display:flex; align-items:center; justify-content:center; font-size:36px; color:#16110a; }
+  .nt .bx.on { border:none; background:linear-gradient(150deg,#f1d68e,#c9a24a); }
+  .cal { position:absolute; left:140px; width:800px; height:330px; border-radius:44px; background:#14120f; color:#f4efe4; overflow:hidden; box-shadow:0 40px 90px -40px rgba(0,0,0,.6); }
+  .cal .top { height:90px; background:var(--red); display:flex; align-items:center; padding:0 44px; font-size:26px; font-weight:600; letter-spacing:.2em; }
+  .cal .mo { position:absolute; left:44px; top:130px; font-size:110px; font-weight:600; letter-spacing:-0.04em; }
+  .cal .dn { position:absolute; right:44px; top:150px; text-align:right; font-size:24px; letter-spacing:.2em; color:#8b8578; } .cal .dn b { display:block; font-size:64px; color:#e06a52; letter-spacing:-0.02em; }
+</style>
+<script src="../scripts/v57_minuit.js"></script>
+<script>window.build = ({ captions }) => captions(document.getElementById('caps'), ['p1','p2','p3','p4','p5','p6'], 5);</script>
+<script>
+window.onFrame = (t, H) => {
+  const { clamp, easeInOut, easeOut, backOut, cue } = H;
+  if (!window._rigs) window._rigs = [...document.querySelectorAll('.rig')].map(el => ({ el, k: el.dataset.cam.split(';').map(x => { const [c, s, a, b] = x.split(','); return [cue(c), +s, +a, +b]; }) }));
+  for (const r of window._rigs) {
+    const k = r.k; let v = k[0].slice(1);
+    for (let i = 0; i < k.length - 1; i++) if (t >= k[i][0]) { const p = easeInOut(clamp((t - k[i][0]) / Math.max(.01, k[i+1][0] - k[i][0]))); v = [0,1,2].map(j => k[i][j+1] + (k[i+1][j+1] - k[i][j+1]) * p); }
+    if (t >= k[k.length-1][0]) v = k[k.length-1].slice(1);
+    r.el.style.transform = `translate(${v[1]}px,${v[2]}px) scale(${v[0]})`;
+  }
+  // clocks crash in, blinking colon
+  const crash = (id, t0) => { const p = backOut(clamp((t - t0) / 0.45)); const e = document.getElementById(id);
+    e.style.transform = `scale(${1 + (1 - p) * 2.2}) rotate(${(1 - p) * -6}deg)`; e.style.opacity = t >= t0 ? 1 : 0;
+    e.innerHTML = '23<span style="opacity:' + ((Math.floor(t * 2) % 2) ? .3 : 1) + '">:</span>47'; };
+  crash('clk1', 0); crash('clk4', cue('p4.4'));
+  // feed scrolls down to "this video"
+  const scr = (id, a, b) => { const s = clamp((t - a) / Math.max(.1, b - a)) * 2; const p = Math.floor(s) + easeInOut(clamp((s % 1) * 1.8));
+    document.getElementById(id).style.transform = `translateY(${-820 * Math.min(2, p)}px)`; };
+  scr('fd1', 0.3, cue('p1.14')); scr('fd4', cue('p4.7'), cue('p4.10'));
+  // calendar: the days go by
+  const c0 = cue('p3'), c1 = cue('p3$');
+  const cp = clamp((t - c0) / Math.max(.1, c1 - c0));
+  const M = ['Demain', 'Lundi', 'Février', 'Avril', 'Juin', 'Août', 'Octobre', 'Décembre'];
+  document.getElementById('mo').textContent = M[Math.min(M.length - 1, Math.floor(cp * M.length))];
+  const days = Math.round(365 * easeInOut(clamp((t - c0) / Math.max(.1, cue('p4.4') - c0))));
+  document.getElementById('dn').textContent = Math.min(365, Math.round(365 * easeInOut(cp)));
+  // HUD
+  const hud = document.getElementById('hud'), a = cue('p3') + 0.2, z = cue('p6') - 0.1;
+  const pi = easeInOut(clamp((t - a) / 0.6)), po = easeInOut(clamp((t - z) / 0.5));
+  hud.style.opacity = t < a ? 0 : pi * (1 - po);
+  hud.style.transform = `translate(${-440 * (1 - pi) - 280 * po}px,${560 * (1 - pi) + 700 * po}px) scale(${1 + 1.3 * (1 - pi) + 2.2 * po})`;
+  document.getElementById('hd').textContent = Math.min(365, Math.round(365 * easeInOut(cp)));
+  const l = document.getElementById('hl'), ok = t >= cue('p5.6');
+  l.textContent = ok ? '✓' : '✗'; l.style.color = ok ? '#e6c878' : '#e06a52';
+};
+</script>
+<script src="../shared/engine.js"></script>
+</head>
+<body>
+<div id="stage"><div id="cam">
+  <canvas id="silk" width="270" height="480"></canvas><canvas id="dust" width="1080" height="1920"></canvas><div class="vignette"></div>
+
+  <!-- 1 · 23:47 -->
+  <section class="scene d" data-to="p2">
+    <div class="bg d"></div>
+    <div class="rig" data-cam="0,1.05,0,20;0.8,1,0,0;p1.15,1.06,-40,-40;p1$,1.06,-40,-40">
+    <div class="a num" style="left:142px; top:300px" data-cue="0" data-anim="up">CE SOIR</div>
+    <div class="a clk wt" id="clk1" style="left:132px; top:350px; font-size:210px; color:#f4efe4; transform-origin:20% 60%">23:47</div>
+    <div class="li" style="top:720px; font-size:36px" data-cue="p1.5" data-anim="left"><i>🛏️</i>Dans ton lit</div>
+    <div class="li" style="top:830px; font-size:36px" data-cue="p1.6" data-anim="left"><i>📱</i>Tu scrolles…</div>
+    <div class="li gl" style="top:940px; font-size:36px" data-cue="p1.15" data-anim="left"><i>👀</i>Cette vidéo</div>
+    <div class="phone" style="left:590px" ><div class="scr" style="background:#0f0e0c">
+      <div class="island"></div><div class="vd"><div class="rl" id="fd1">
+      <div class="po" style="background:linear-gradient(160deg,#2d4a3e,#0f0e0c)">🐶</div>
+      <div class="po" style="background:linear-gradient(160deg,#5a3d2b,#0f0e0c)">🍕</div>
+      <div class="po me"><b>Tu veux te lancer</b><i>dans l'affiliation ?</i><span class="go">GO en DM</span></div></div></div>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- 2 · un jour / le temps passe -->
+  <section class="scene" data-from="p2" data-to="p4">
+    <div class="bg l"></div>
+    <div class="rig" data-cam="p2,1,0,0;p2$,1.03,0,0;p3,1,0,0;p3$,1.05,0,-20">
+    <div class="a h" style="left:140px; top:330px" data-cue="p2" data-anim="up">Tu te dis :</div>
+    <div class="a sf" style="left:136px; top:405px; font-size:112px" data-cue="p2.4" data-anim="up">« un jour… »</div>
+    <div class="nt" style="top:640px" data-cue="p2.2" data-anim="up">
+      <div class="lab">Notes · à faire</div>
+      <div class="ro"><span class="bx"></span><span data-cue="p2.6" data-anim="type">Me lancer, un jour</span></div>
+    </div>
+    <div class="cal" style="top:1000px" data-cue="p3" data-anim="up" data-sfx="whoosh">
+      <div class="top">LE TEMPS PASSE</div><div class="mo" id="mo">Demain</div>
+      <div class="dn">JOURS<b id="dn">0</b></div>
+    </div>
+    <div class="a h" style="left:140px; top:850px; color:var(--red)" data-cue="p3.2" data-anim="slam">Tu oublies.</div>
+  </div>
+  </section>
+
+  <!-- 3 · un an plus tard : déjà-vu -->
+  <section class="scene d" data-from="p4" data-to="p5">
+    <div class="bg d"></div>
+    <div class="rig" data-cam="p4,1,0,0;p4.8,1.06,-40,-40;p4$,1.06,-40,-40">
+    <div class="a num" style="left:142px; top:300px" data-cue="p4" data-anim="up">1 AN PLUS TARD</div>
+    <div class="a clk wt" id="clk4" style="left:132px; top:350px; font-size:210px; color:#f4efe4; transform-origin:20% 60%">23:47</div>
+    <div class="li" style="top:720px; font-size:36px" data-cue="p4.4" data-anim="left"><i>🛏️</i>Dans ton lit</div>
+    <div class="li" style="top:830px; font-size:36px" data-cue="p4.5" data-anim="left"><i>📱</i>Tu scrolles… encore</div>
+    <div class="li gl" style="top:940px; font-size:36px" data-cue="p4.8" data-anim="left"><i>👀</i>Cette vidéo</div>
+    <div class="phone" style="left:590px" ><div class="scr" style="background:#0f0e0c">
+      <div class="island"></div><div class="vd"><div class="rl" id="fd4">
+      <div class="po" style="background:linear-gradient(160deg,#2d4a3e,#0f0e0c)">🐶</div>
+      <div class="po" style="background:linear-gradient(160deg,#5a3d2b,#0f0e0c)">🍕</div>
+      <div class="po me"><b>Tu veux te lancer</b><i>dans l'affiliation ?</i><span class="go">GO en DM</span></div></div></div>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- 4 · changer la fin -->
+  <section class="scene" data-from="p5" data-to="p6">
+    <div class="bg l"></div>
+    <div class="rig" data-cam="p5,1.04,0,0;p5.3,1,0,0;p5$,1.05,0,-20">
+    <div class="a h" style="left:140px; top:330px" data-cue="p5" data-anim="up">Sauf que cette fois,</div>
+    <div class="a sf" style="left:136px; top:405px; font-size:112px" data-cue="p5.5" data-anim="up">tu changes la fin.</div>
+    <div class="nt" style="top:660px" data-cue="p5.1" data-anim="up">
+      <div class="lab">Notes · à faire</div>
+      <div class="ro"><span class="bx" style="position:relative">
+        <span class="bx on" style="position:absolute; left:-4px; top:-4px" data-cue="p5.6" data-anim="pop" data-sfx="check">✓</span></span>
+        <span>Me lancer, <s style="color:#9c9587">un jour</s> <span class="sf" style="font-size:60px" data-cue="p5.7" data-anim="up">aujourd'hui</span></span></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- 5a · avant / après -->
+  <section class="scene d" data-from="p6" data-to="p6.9">
+    <div class="bg d"></div>
+    <div class="rig" data-cam="p6,1.06,0,0;p6.8,1,0,0">
+    <div class="a h wt" style="left:140px; top:300px" data-cue="p6.1" data-anim="up">Tu veux te lancer</div>
+    <div class="a sf" style="left:136px; top:370px; font-size:112px" data-cue="p6.7" data-anim="up">dans l'affiliation ?</div>
+    <div class="card dk" style="top:640px" data-cue="p6-0.5" data-anim="none">
+      <div class="lab">23:47 · ce soir</div><div class="sep" style="background:rgba(255,255,255,.08)"></div>
+      <div style="display:flex; gap:40px">
+        <div class="col"><div class="stat">AVANT</div><div class="v" style="margin-top:14px; color:var(--red)">✗ « un jour »</div></div>
+        <div style="width:1px; background:rgba(255,255,255,.1)"></div>
+        <div class="col"><div class="stat">APRÈS</div><div class="v" style="margin-top:14px; color:var(--gold)">✓ aujourd'hui</div></div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- 5b · DM -->
+  <section class="scene d" data-from="p6.9">
+    <div class="bg d"></div>
+    <div class="rig" data-cam="p6.9,1.06,0,30;END,1,0,0">
+    <div class="a h wt" style="left:140px; top:300px" data-cue="p6.9" data-anim="up">Écris-moi</div>
+    <div class="a sf" style="left:450px; top:262px; font-size:140px" data-cue="p6.10" data-anim="up">GO</div>
+    <div class="a h wt" style="left:640px; top:300px; color:#8b8578" data-cue="p6.11" data-anim="up">en DM</div>
+    <div class="card dk" style="top:520px; height:700px; padding:36px 40px" data-cue="p6.9" data-anim="up" data-d="0.5">
+      <div style="display:flex; align-items:center; gap:22px">
+        <div style="width:76px; height:76px; border-radius:50%; background:linear-gradient(150deg,#f1d68e,#8f6c25)"></div>
+        <div><div style="font-size:34px; font-weight:600">Messages</div><div style="font-size:24px; color:var(--mute)">Actif maintenant</div></div>
+      </div>
+      <div class="sep"></div>
+      <div style="height:330px; position:relative">
+        <div class="a bub" style="right:0; top:10px; background:linear-gradient(150deg,#f1d68e,#c9a24a); color:#16110a; font-weight:700" data-cue="p6.12" data-anim="pop">GO</div>
+        <div class="a bub" style="left:0; top:150px; background:#2a2722; color:#e9e3d6" data-cue="p6.13+0.1" data-until="p6$" data-anim="type">Je te dis par où commencer 👇</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:20px">
+        <div style="flex:1; height:96px; border-radius:50px; background:#24221e; display:flex; align-items:center; padding:0 34px; font-size:38px; color:#e9e3d6">
+          <span data-cue="p6.10" data-until="p6.10+0.35" data-anim="type" data-out="p6.11+0.1">GO</span></div>
+        <div style="width:96px; height:96px; border-radius:50%; background:linear-gradient(150deg,#f1d68e,#c9a24a); display:flex; align-items:center; justify-content:center; font-size:44px; color:#16110a" data-cue="p6.11+0.1" data-anim="pop">↑</div>
+      </div>
+    </div>
+    <div class="center" style="top:1300px"><span style="font-size:26px; color:#6f6a60" data-cue="p6.9">Contenu éducatif · aucun résultat garanti</span></div>
+  </div>
+  </section>
+
+  <div id="hud" data-sfx-at="p3+0.7|pop"><span class="hl">UN JOUR…</span>
+    <div class="hv"><span>JOURS</span><b id="hd" style="color:#e06a52">0</b></div>
+    <div class="hv"><span>LANCÉ</span><b id="hl">✗</b></div></div>
+  <div class="caps" id="caps"></div>
+</div><div id="flash"></div></div>
+</body>
+</html>
